@@ -107,6 +107,7 @@ class Node:
 class BST:
     def __init__(self):
         self.root=None
+
     def insert(self,root,key):
         if root is None:
             return Node(key)
@@ -115,6 +116,7 @@ class BST:
         elif key>root.key:
             root.right=self.insert(root.right,key)
         return root
+    
     def inorder(self,root):
         if root:
             self.inorder(root.left)
@@ -126,14 +128,17 @@ class BST:
         if key<root.key:
             return self.search(root.left,key)
         return self.search(root.right,key)
+    
     def findMin(self,root):
         while root and root.left:
             root=root.left
         return root.key
+    
     def findMax(self,root):
         while root and root.right:
             root=root.right
         return root.key
+    
     def delete(self,root,key):
         if root is None:
             return root
@@ -150,10 +155,12 @@ class BST:
             root.key=smallest
             root.right=self.delete(root.right,smallest)
         return root
+    
     def countNodes(self, root):
       if root is None:
           return 0
       return 1 + self.countNodes(root.left) + self.countNodes(root.right)
+    
     def height(self, root):
         if root is None:
            return 0
