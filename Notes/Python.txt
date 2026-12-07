@@ -1,0 +1,144 @@
+1. Introduction to Python
+
+1.1 Meaning / Definition
+Python is a high-level, interpreted, general-purpose programming language. It was created by Guido van Rossum and
+first released in 1991. Python is popular because its code is easy to read, write and understand.
+
+
+1.2 Important terms
+• High-level language: A language that is easy for humans to read and write.
+• Interpreted language: Python code is executed by the Python interpreter; users generally do not need to compile it
+manually into machine code.
+• General-purpose: Python can be used to create many kinds of applications, not just one type.
+• Open-source: Python is freely available, and its source code can be used and modified under its licence.
+
+
+1.3 Features of Python
+Feature Explanation
+Easy to learn Its syntax is simple and close to English.
+Free and open-source Anyone can download and use Python without paying a licence fee.
+Portable / platform
+independent
+The same Python program can usually run on Windows, Linux and macOS with suitable Python
+installed.
+Interpreted The Python interpreter executes the program.
+Object-oriented It supports classes, objects, inheritance and other OOP concepts.
+Large standard library It provides ready-made modules for maths, files, dates, networking and more.
+Dynamically typed A variable does not need a declared type; Python determines the type at runtime.
+Extensible Python can work with code written in languages such as C and C++.
+Wide applications Used in web development, automation, AI, data science, scripting and education.
+
+
+
+1.4 First Python program
+The print() function displays information on the screen.
+print("Hello World")
+Output:
+Hello World
+Explanation: print is the function, the text is written inside quotation marks, and the statement displays Hello World.
+
+
+
+1.5 Variables
+A variable is a named place used to refer to a value. Python creates a variable when a value is assigned to it.
+name = "Asha"
+age = 20
+print(name)
+print(age)
+Output: Asha, then 20.
+• Variable names can contain letters, digits and underscore (_).
+• A variable name cannot start with a digit.
+• Python variable names are case-sensitive: age and Age are different.
+• Do not use Python keywords such as if, for or while as variable names.
+
+
+1.1 Data Types and Operators
+
+
+A. Data Types
+Definition: A data type tells Python what kind of value is stored in a variable and what operations can be performed on
+it.
+
+1. Integer (int)
+• Stores whole numbers without a decimal point.
+
+• Examples: 10, -5, 0, 250.
+age = 20
+print(type(age)) # <class 'int'>
+
+2. Float (float)
+• Stores numbers containing a decimal point.
+
+• Examples: 10.5, 3.14, -2.5.
+price = 99.50
+print(type(price)) # <class 'float'>
+
+3. Complex (complex)
+• Stores numbers having real and imaginary parts.
+• The imaginary part uses j in Python.
+
+• Example: 2+3j.
+z = 2 + 3j
+print(z)
+
+4. String (str)
+• Stores text or a sequence of characters.
+• Written inside single quotes, double quotes or triple quotes.
+
+• Examples: 'Hello', "Python".
+city = "Pune"
+print(type(city)) # string type
+
+5. Boolean (bool)
+• Stores only two values: True or False.
+• Used mainly in conditions and decision-making.
+• The first letters T and F must be capital.
+
+is_passed = True
+print(10 > 5) # True
+
+6. List (list)
+• Stores multiple values in one variable.
+• Written inside square brackets [ ].
+• Ordered, changeable (mutable), and allows duplicate values.
+
+marks = [70, 80, 90]
+marks[0] = 75
+print(marks) # [75, 80, 90]
+
+7. Tuple (tuple)
+• Stores multiple values in one variable.
+• Written inside parentheses ( ).
+• Ordered and allows duplicates, but cannot be changed (immutable).
+
+days = ("Mon", "Tue", "Wed")
+print(days[0]) # Mon
+
+8. Dictionary (dict)
+• Stores data in key-value pairs.
+• Written inside curly brackets { } as key: value.
+• Values are accessed using their keys; dictionaries are changeable.
+
+student = {"name": "Riya", "age": 19}
+print(student["name"]) # Riya
+
+9. Set (set)
+• Stores unique values; duplicate values are removed.
+• Written using curly brackets with comma-separated values.
+• Unordered; items are not accessed using index positions.
+
+numbers = {1, 2, 2, 3}
+print(numbers) # {1, 2, 3}
+
+
+Summary of data types
+Type Example Main property
+int 25 Whole number
+float 25.5 Decimal number
+complex 2+3j Real + imaginary
+str "Hello" Text
+bool True Logical value
+list [1, 2, 3] Ordered, mutable
+tuple (1, 2, 3) Ordered, immutable
+dict {"a": 1} Key-value pairs
+set {1, 2, 3} Unique items, unordered
