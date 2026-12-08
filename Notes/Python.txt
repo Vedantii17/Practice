@@ -608,6 +608,9 @@ Explanation: When i is 3, print(i) is skipped. The loop continues with 4.
 3. pass statement
 Definition: pass is a null statement. It does nothing when executed. It is used as a placeholder when Python syntax
 requires a statement but no action is needed yet.
+
 for i in range(1, 4):
 if i == 2:
 pass
+print(i)
+Output: 1 2 3. pass does not skip the print statement.
