@@ -142,3 +142,177 @@ list [1, 2, 3] Ordered, mutable
 tuple (1, 2, 3) Ordered, immutable
 dict {"a": 1} Key-value pairs
 set {1, 2, 3} Unique items, unordered
+
+B. Operators in Python
+Definition: Operators are special symbols or keywords used to perform operations on variables and values.
+1. Arithmetic operators
+Used to perform mathematical calculations.
+Operator Name Example (a=10, b=3) Result
++ Addition a + b 13
+- Subtraction a - b 7
+* Multiplication a * b 30
+/ Division a / b 3.333...
+// Floor division a // b 3
+% Modulus / remainder a % b 1
+** Exponent / power a ** b 1000
+Remember: / gives ordinary division; // gives the floor result; % gives the remainder; ** calculates power.
+2. Comparison / relational operators
+Compare two values and return either True or False.
+Operator Meaning Example
+== Equal to 5 == 5 → True
+!= Not equal to 5 != 3 → True
+> Greater than 8 > 4 → True
+< Less than 2 < 1 → False
+>= Greater than or equal to 5 >= 5 → True
+<= Less than or equal to 3 <= 5 → True
+3. Logical operators
+Operator Meaning Example
+and True only when both conditions are true True and False → False
+or True when at least one condition is true True or False → True
+not Reverses the condition not True → False
+age = 20
+print(age >= 18 and age <= 60) # True
+4. Assignment operators
+Used to assign a value to a variable or update its existing value.
+Operator Example Same as
+= x = 5 Assign 5 to x
++= x += 2 x = x + 2
+-= x -= 2 x = x - 2
+*= x *= 2 x = x * 2
+/= x /= 2 x = x / 2
+//= x //= 2 x = x // 2
+%= x %= 2 x = x % 2
+5. Membership operators
+Check whether a value is present in a sequence such as a string, list or tuple.
+• in returns True if the value is present.
+• not in returns True if the value is absent.
+fruits = ["apple", "mango"]
+print("mango" in fruits) # True
+print("grapes" not in fruits) # True
+6. Identity operators
+Check whether two variables refer to the same object in memory. They are not the same as ==, which checks whether
+values are equal.
+• is returns True when both references point to the same object.
+• is not returns True when they do not point to the same object.
+x = None
+print(x is None) # True
+Exam point: Python operator groups commonly include arithmetic, comparison, assignment, logical, membership and
+identity operators.
+1.2 Python Object Types
+In Python, values are objects. Each object has a type and supports particular operations. The important object types in
+this syllabus are numbers, strings, lists, dictionaries and tuples.
+1. Numbers
+Meaning: Number objects store numeric values and are used for calculations.
+• int: whole numbers, e.g. 12 and -4.
+• float: decimal numbers, e.g. 12.5 and 0.75.
+• complex: numbers with real and imaginary parts, e.g. 2+3j.
+a = 12
+b = 2.5
+print(a + b) # 14.5
+print(a * 2) # 24
+Important: Numbers such as integers and floats are immutable: an operation creates a result rather than changing the
+original number object.
+2. Strings
+Meaning: A string is an immutable sequence of characters. It is used to store names, messages, addresses and other
+text.
+Creating strings
+s1 = "Python"
+s2 = "Programming"
+s3 = """This is a multi-line string."""
+String indexing
+Each character has an index. Positive indexing starts at 0 from the left. Negative indexing starts at -1 from the right.
+word = "PYTHON"
+print(word[0]) # P
+print(word[2]) # T
+print(word[-1]) # N
+String slicing
+Slicing extracts part of a string using [start:stop]. The stop position is not included.
+word = "PYTHON"
+print(word[1:4]) # YTH
+print(word[:3]) # PYT
+print(word[3:]) # HON
+String operators
+• + joins (concatenates) strings: 'Good' + ' Morning' → 'Good Morning'.
+• * repeats a string: 'Hi' * 3 → 'HiHiHi'.
+• in checks whether text exists: 'Py' in 'Python' → True.
+Common string functions and methods
+Method / function Purpose Example
+len(s) Returns number of characters len('cat') → 3
+upper() Converts to uppercase 'hi'.upper() → 'HI'
+lower() Converts to lowercase 'HI'.lower() → 'hi'
+strip() Removes spaces at both ends ' hi '.strip() → 'hi'
+replace(old,new) Replaces part of a string 'cat'.replace('c','b') → 'bat'
+split() Splits string into a list 'a b'.split() → ['a','b']
+find() Returns position of first match; -1 if absent 'python'.find('t') → 2
+Example program:
+name = "python programming"
+print(name.upper())
+print(name.title())
+print(len(name))
+Output: PYTHON PROGRAMMING; Python Programming; 18.
+Important: Strings are immutable. You cannot change one character directly; create a new string using replacement
+or slicing.
+3. Lists
+Meaning: A list is an ordered and mutable collection that can store values of different data types. It allows duplicate
+items.
+Creating a list
+numbers = [10, 20, 30, 40]
+mixed = ["Asha", 20, 85.5, True]
+empty = []
+Accessing list items
+List indexing starts at 0. Negative indexes access items from the end.
+items = ["pen", "book", "bag"]
+print(items[0]) # pen
+print(items[-1]) # bag
+List slicing
+n = [10, 20, 30, 40, 50]
+print(n[1:4]) # [20, 30, 40]
+Changing list items
+n = [10, 20, 30]
+n[1] = 99
+print(n) # [10, 99, 30]
+Adding items
+Method Purpose Example
+append(x) Adds x at the end a.append(40)
+insert(i,x) Adds x at index i a.insert(1,15)
+extend(seq) Adds all items from another sequence a.extend([4,5])
+Removing items
+Method Purpose
+remove(x) Removes the first matching value x.
+pop() Removes and returns the last item.
+pop(i) Removes and returns item at index i.
+clear() Removes all items from the list.
+Other useful list methods
+Method Purpose
+sort() Sorts list in ascending order by default.
+reverse() Reverses the order of items.
+index(x) Returns the index of the first matching x.
+count(x) Counts how many times x occurs.
+len(list) Returns number of items.
+Complete example:
+marks = [70, 80, 90]
+marks.append(95)
+marks[0] = 75
+print(marks)
+print(len(marks))
+Output: [75, 80, 90, 95] and 4.
+Advantages / uses of lists
+• Store many values in one variable.
+• Items can be added, removed or updated.
+• Useful for marks, names, shopping lists and collections of records.
+4. Dictionaries
+Meaning: A dictionary is a mutable collection that stores information as key-value pairs. Each key is used to access its
+corresponding value.
+Creating a dictionary
+student = {"name": "Riya", "age": 20, "city": "Pune"}
+Accessing values
+print(student["name"]) # Riya
+print(student.get("age")) # 20
+Square brackets raise a KeyError if the key does not exist. get() can return None or a default value instead.
+Adding and updating items
+student["course"] = "Python" # add new key
+student["age"] = 21 # update value
+Removing items
+• pop(key): removes the given key and returns its value.
+• popitem(): removes and returns the last inserted key-value pair.
+• clear(): removes all items.
