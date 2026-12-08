@@ -145,6 +145,7 @@ set {1, 2, 3} Unique items, unordered
 
 B. Operators in Python
 Definition: Operators are special symbols or keywords used to perform operations on variables and values.
+
 1. Arithmetic operators
 Used to perform mathematical calculations.
 Operator Name Example (a=10, b=3) Result
@@ -156,6 +157,7 @@ Operator Name Example (a=10, b=3) Result
 % Modulus / remainder a % b 1
 ** Exponent / power a ** b 1000
 Remember: / gives ordinary division; // gives the floor result; % gives the remainder; ** calculates power.
+
 2. Comparison / relational operators
 Compare two values and return either True or False.
 Operator Meaning Example
@@ -165,6 +167,7 @@ Operator Meaning Example
 < Less than 2 < 1 → False
 >= Greater than or equal to 5 >= 5 → True
 <= Less than or equal to 3 <= 5 → True
+
 3. Logical operators
 Operator Meaning Example
 and True only when both conditions are true True and False → False
@@ -172,6 +175,7 @@ or True when at least one condition is true True or False → True
 not Reverses the condition not True → False
 age = 20
 print(age >= 18 and age <= 60) # True
+
 4. Assignment operators
 Used to assign a value to a variable or update its existing value.
 Operator Example Same as
@@ -182,6 +186,7 @@ Operator Example Same as
 /= x /= 2 x = x / 2
 //= x //= 2 x = x // 2
 %= x %= 2 x = x % 2
+
 5. Membership operators
 Check whether a value is present in a sequence such as a string, list or tuple.
 • in returns True if the value is present.
@@ -189,6 +194,7 @@ Check whether a value is present in a sequence such as a string, list or tuple.
 fruits = ["apple", "mango"]
 print("mango" in fruits) # True
 print("grapes" not in fruits) # True
+
 6. Identity operators
 Check whether two variables refer to the same object in memory. They are not the same as ==, which checks whether
 values are equal.
@@ -198,9 +204,12 @@ x = None
 print(x is None) # True
 Exam point: Python operator groups commonly include arithmetic, comparison, assignment, logical, membership and
 identity operators.
+
+
 1.2 Python Object Types
 In Python, values are objects. Each object has a type and supports particular operations. The important object types in
 this syllabus are numbers, strings, lists, dictionaries and tuples.
+
 1. Numbers
 Meaning: Number objects store numeric values and are used for calculations.
 • int: whole numbers, e.g. 12 and -4.
@@ -212,30 +221,37 @@ print(a + b) # 14.5
 print(a * 2) # 24
 Important: Numbers such as integers and floats are immutable: an operation creates a result rather than changing the
 original number object.
+
 2. Strings
 Meaning: A string is an immutable sequence of characters. It is used to store names, messages, addresses and other
 text.
+
 Creating strings
 s1 = "Python"
 s2 = "Programming"
 s3 = """This is a multi-line string."""
+
 String indexing
 Each character has an index. Positive indexing starts at 0 from the left. Negative indexing starts at -1 from the right.
 word = "PYTHON"
 print(word[0]) # P
 print(word[2]) # T
 print(word[-1]) # N
+
 String slicing
 Slicing extracts part of a string using [start:stop]. The stop position is not included.
 word = "PYTHON"
 print(word[1:4]) # YTH
 print(word[:3]) # PYT
 print(word[3:]) # HON
+
 String operators
 • + joins (concatenates) strings: 'Good' + ' Morning' → 'Good Morning'.
 • * repeats a string: 'Hi' * 3 → 'HiHiHi'.
 • in checks whether text exists: 'Py' in 'Python' → True.
+
 Common string functions and methods
+
 Method / function Purpose Example
 len(s) Returns number of characters len('cat') → 3
 upper() Converts to uppercase 'hi'.upper() → 'HI'
@@ -244,45 +260,57 @@ strip() Removes spaces at both ends ' hi '.strip() → 'hi'
 replace(old,new) Replaces part of a string 'cat'.replace('c','b') → 'bat'
 split() Splits string into a list 'a b'.split() → ['a','b']
 find() Returns position of first match; -1 if absent 'python'.find('t') → 2
+
 Example program:
 name = "python programming"
 print(name.upper())
 print(name.title())
 print(len(name))
+
 Output: PYTHON PROGRAMMING; Python Programming; 18.
+
 Important: Strings are immutable. You cannot change one character directly; create a new string using replacement
 or slicing.
+
 3. Lists
 Meaning: A list is an ordered and mutable collection that can store values of different data types. It allows duplicate
 items.
+
 Creating a list
 numbers = [10, 20, 30, 40]
 mixed = ["Asha", 20, 85.5, True]
 empty = []
 Accessing list items
+
 List indexing starts at 0. Negative indexes access items from the end.
+
 items = ["pen", "book", "bag"]
 print(items[0]) # pen
 print(items[-1]) # bag
 List slicing
 n = [10, 20, 30, 40, 50]
 print(n[1:4]) # [20, 30, 40]
+
 Changing list items
 n = [10, 20, 30]
 n[1] = 99
 print(n) # [10, 99, 30]
+
 Adding items
 Method Purpose Example
 append(x) Adds x at the end a.append(40)
 insert(i,x) Adds x at index i a.insert(1,15)
 extend(seq) Adds all items from another sequence a.extend([4,5])
+
 Removing items
 Method Purpose
 remove(x) Removes the first matching value x.
 pop() Removes and returns the last item.
 pop(i) Removes and returns item at index i.
 clear() Removes all items from the list.
+
 Other useful list methods
+
 Method Purpose
 sort() Sorts list in ascending order by default.
 reverse() Reverses the order of items.
@@ -296,23 +324,290 @@ marks[0] = 75
 print(marks)
 print(len(marks))
 Output: [75, 80, 90, 95] and 4.
+
 Advantages / uses of lists
 • Store many values in one variable.
 • Items can be added, removed or updated.
 • Useful for marks, names, shopping lists and collections of records.
+
 4. Dictionaries
 Meaning: A dictionary is a mutable collection that stores information as key-value pairs. Each key is used to access its
 corresponding value.
+
 Creating a dictionary
 student = {"name": "Riya", "age": 20, "city": "Pune"}
 Accessing values
 print(student["name"]) # Riya
 print(student.get("age")) # 20
 Square brackets raise a KeyError if the key does not exist. get() can return None or a default value instead.
+
 Adding and updating items
 student["course"] = "Python" # add new key
 student["age"] = 21 # update value
+
 Removing items
 • pop(key): removes the given key and returns its value.
 • popitem(): removes and returns the last inserted key-value pair.
 • clear(): removes all items.
+
+Important dictionary methods
+
+Method Purpose
+keys() Returns all keys.
+values() Returns all values.
+items() Returns key-value pairs.
+get(key) Returns the value for a key safely.
+update() Adds items or updates existing keys.
+pop(key) Removes the specified key.
+
+Looping through a dictionary
+student = {"name": "Riya", "age": 20}
+for key, value in student.items():
+print(key, value)
+Output: name Riya; age 20.
+
+Uses: Dictionaries are useful for student records, employee details, product information and settings
+
+
+5. Tuples
+
+Meaning: A tuple is an ordered collection of items. It allows duplicate values but cannot be changed after it is created.
+This property is called immutability.
+
+Creating tuples
+t1 = (10, 20, 30)
+t2 = ("red", "green")
+one_item = (5,) # comma is required
+empty = ()
+
+Accessing and slicing
+colors = ("red", "green", "blue")
+print(colors[0]) # red
+print(colors[1:3]) # (green, blue)
+
+Tuple methods
+• count(x): counts occurrences of x.
+• index(x): returns the index of the first occurrence of x.
+• len(t): returns the number of items.
+t = (10, 20, 10, 30)
+print(t.count(10)) # 2
+print(t.index(20)) # 1
+
+Advantages of tuples
+• Protects fixed data from accidental modification.
+• Can store related values such as coordinates or days of the week.
+• Often uses less memory than a similar list.
+
+
+Difference between list and tuple
+
+List Tuple
+
+Written using [ ] Written using ( )
+Mutable: can be changed Immutable: cannot be changed
+Has many modification methods Has fewer methods
+Example: [1, 2, 3] Example: (1, 2, 3)
+
+6. List Comprehension
+Meaning: List comprehension is a short method of creating a new list from an existing iterable, such as a list or range.
+It can include an optional condition.
+
+General syntax:
+new_list = [expression for item in iterable if condition]
+
+The if condition is optional.
+
+Example 1: Create squares
+numbers = [1, 2, 3, 4]
+squares = [x*x for x in numbers]
+print(squares)
+Output: [1, 4, 9, 16]
+
+Example 2: Select even numbers
+numbers = [1, 2, 3, 4, 5, 6]
+even = [x for x in numbers if x % 2 == 0]
+print(even)
+Output: [2, 4, 6]
+
+Example 3: Convert names to uppercase
+names = ["ram", "sita", "riya"]
+upper_names = [n.upper() for n in names]
+print(upper_names)
+Output: ['RAM', 'SITA', 'RIYA']
+
+Advantages
+• Requires fewer lines of code.
+• Easy to create a list using a loop and condition.
+• Useful for filtering, transforming and generating data.
+Remember: Use list comprehension for simple operations. For complicated logic, a normal for loop may be easier to
+understand.
+
+
+1.3 Python Blocks and Program Flow Control
+
+A. Python blocks
+Definition: A block is a group of statements that are treated as one unit. In Python, indentation (spaces at the
+beginning of a line) defines which statements belong to a block.
+• A colon (:) is placed after statements such as if, else, for, while and function definitions.
+• The statements inside the block are indented, commonly by four spaces.
+• Statements at the same indentation level belong to the same block.
+• Incorrect indentation can cause an IndentationError or change program meaning.
+
+if 5 > 2:
+print("Inside if block")
+print("Still inside if block")
+print("Outside if block")
+
+B. Program Flow Control
+Definition: Program flow control determines the order in which program statements are executed.
+
+Main types:
+Type Purpose Examples
+Sequential Runs statements one after another. Normal statements
+Selection / decision Chooses a block based on a condition. if, if-else, if-elif-else
+Iteration / looping Repeats a block of statements. for, while
+Jump / loop control Changes normal loop execution. break, continue, pass
+
+C. Conditional blocks
+Conditional statements allow a program to make decisions. The condition is evaluated as True or False.
+
+1. if statement
+Definition: Executes the indented block only when the condition is True.
+Syntax:
+if condition:
+statements
+Example:
+age = 19
+if age >= 18:
+print("Eligible to vote")
+Output: Eligible to vote.
+Explanation: Since 19 is greater than or equal to 18, the condition is True and the print statement runs.
+
+2. if-else statement
+Definition: Used when there are two possible paths. The if block runs if the condition is True; otherwise the else block
+runs.
+if condition:
+statements_if_true
+else:
+statements_if_false
+number = 7
+if number % 2 == 0:
+print("Even")
+else:
+print("Odd")
+Output: Odd. The remainder after dividing 7 by 2 is not zero.
+
+3. if-elif-else statement
+Definition: Used to test multiple conditions. Python checks conditions from top to bottom. The first True block runs;
+else runs if none are True.
+if condition1:
+statements1
+elif condition2:
+statements2
+else:
+statements_default
+
+marks = 75
+if marks >= 90:
+print("Grade A")
+elif marks >= 60:
+print("Grade B")
+else:
+print("Grade C")
+Output: Grade B.
+
+Important points:
+• There can be one if statement.
+• There can be zero or more elif blocks.
+• else is optional and can appear only once at the end.
+• Only the first matching branch is executed.
+
+Difference between if, if-else and if-elif-else
+
+Statement When to use Main idea
+if One condition Run code only if True.
+if-else Two alternatives Choose True block or False block.
+if-elif-else Several alternatives Check multiple conditions in order.
+
+D. Looping statements
+Definition: A loop repeats a set of statements. Loops reduce repeated code and are useful when an operation must
+be performed many times.
+
+1. for loop
+A for loop iterates over the items of a sequence, such as a string, list, tuple or range.
+Syntax:
+for variable in sequence:
+statements
+
+Example: Display numbers from 1 to 5.
+for i in range(1, 6):
+print(i)
+Output: 1 2 3 4 5 (each on a new line).
+
+Understanding range()
+• range(stop): generates values from 0 up to stop-1.
+• range(start, stop): generates values from start up to stop-1.
+• range(start, stop, step): increases or decreases by step.
+
+for i in range(2, 11, 2):
+print(i) # 2, 4, 6, 8, 10
+Example: Loop through a list
+fruits = ["apple", "mango", "banana"]
+
+for fruit in fruits:
+print(fruit)
+Output: apple, mango, banana.
+
+2. while loop
+A while loop repeatedly executes its block as long as the condition remains True. It is useful when the number of
+repetitions is not known in advance.
+
+Syntax:
+while condition:
+statements
+update
+
+Example: Display numbers from 1 to 5.
+i = 1
+while i <= 5:
+print(i)
+i = i + 1
+Output: 1 2 3 4 5.
+Explanation: i starts at 1. The condition is checked before each repetition. After printing, i increases by 1. The loop
+stops when i becomes 6.
+
+Important: Always make sure the condition can become False. Otherwise, an infinite loop may occur.
+Difference between for and while loop
+for loop while loop
+Used to iterate over a sequence or range. Used to repeat while a condition is True.
+Often used when items or repetitions are known. Often used when repetitions depend on a condition.
+The loop variable advances through the iterable. The programmer usually updates the condition variable.
+
+
+E. Loop control statements
+Loop control statements change the normal execution of a loop.
+
+1. break statement
+Definition: break immediately terminates the nearest enclosing loop. Program execution continues after the loop.
+for i in range(1, 6):
+if i == 3:
+break
+print(i)
+Output: 1 2.
+Explanation: When i becomes 3, break stops the loop. 3, 4 and 5 are not printed.
+
+2. continue statement
+Definition: continue skips the remaining statements in the current iteration and moves to the next iteration.
+for i in range(1, 6):
+if i == 3:
+continue
+print(i)
+Output: 1 2 4 5.
+Explanation: When i is 3, print(i) is skipped. The loop continues with 4.
+
+3. pass statement
+Definition: pass is a null statement. It does nothing when executed. It is used as a placeholder when Python syntax
+requires a statement but no action is needed yet.
+for i in range(1, 4):
+if i == 2:
+pass
