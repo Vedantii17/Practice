@@ -614,3 +614,94 @@ if i == 2:
 pass
 print(i)
 Output: 1 2 3. pass does not skip the print statement.
+
+4. else with loops
+Python allows an else block with both for and while loops. The else block runs when the loop finishes normally. It does
+not run if the loop is terminated by break.
+for i in range(1, 4):
+print(i)
+else:
+print('Loop completed')
+Output: 1, 2, 3, then Loop completed.
+
+Example where else does not run:
+
+for i in range(1, 5):
+if i == 3:
+break
+else:
+print('Completed normally')
+print('Loop ended')
+Output: Loop ended. The else block is skipped because break stopped the loop.
+
+Difference between break, continue and pass
+Statement Action Effect
+break Stops the loop. No more iterations.
+continue Skips current iteration. Next iteration starts.
+pass Does nothing. Execution continues normally.
+
+1.4 File Operations in Python
+
+A. Introduction to file handling
+Definition: File handling is the process of creating, opening, reading, writing, appending and closing files using a
+program. It allows data to be stored permanently, even after the program ends.
+
+Basic steps:
+• Open the file using open().
+• Perform the required read or write operation.
+• Close the file using close(), or use a with block so it closes automatically.
+
+Opening a file
+Syntax:
+file_object = open("filename.txt", "mode")
+The file name identifies the file. The mode tells Python whether the file should be read, written or appended.
+
+File modes
+Mode Meaning What it does
+r Read Opens an existing file for reading. Error if it does not exist.
+w Write Creates a file or removes old content and writes new content.
+a Append Creates a file if needed and adds new content at the end.
+x Exclusive creation Creates a new file; error if it already exists.
+r+ Read and write Opens an existing file for both reading and writing.
+
+B. Reading from a file
+Reading functions retrieve data stored in a file. Assume demo.txt contains these three lines:
+Hello Python
+Welcome to file handling
+Goodbye
+
+1. read()
+Definition: read() reads the entire remaining content of a file. An optional number can be supplied to read only that
+many characters.
+Syntax:
+file.read()
+file.read(number_of_characters)
+Example:
+f = open("demo.txt", "r")
+content = f.read()
+print(content)
+f.close()
+Output: Displays all the text stored in demo.txt.
+Uses: Suitable when the complete file content is needed at once.
+
+2. readline()
+Definition: readline() reads one line from the file at a time. The line-ending newline character is generally included if
+present.
+Syntax:
+file.readline()
+Example:
+f = open("demo.txt", "r")
+line1 = f.readline()
+line2 = f.readline()
+print(line1)
+print(line2)
+f.close()
+Output: Displays the first line and then the second line.
+Uses: Useful when a file is large or when lines need to be processed one by one.
+
+3. readlines()
+Definition: readlines() reads all remaining lines and returns them as a Python list. Each line is usually stored with its
+newline character.
+Syntax:
+file.readlines()
+
