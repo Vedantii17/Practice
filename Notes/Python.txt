@@ -705,3 +705,97 @@ newline character.
 Syntax:
 file.readlines()
 
+Example:
+f = open("demo.txt", "r")
+lines = f.readlines()
+print(lines)
+f.close()
+Output: A list similar to ['Hello Python\\n', 'Welcome to file handling\\n', 'Goodbye'].
+Uses: Useful when all lines are needed as a list for further processing.
+
+Difference between read(), readline() and readlines()
+
+Function What it reads Return form
+read() All remaining file content (or requested characters). String
+readline() One line at a time. String
+readlines() All remaining lines. List of strings
+
+C. Writing to a file
+Writing functions store text in a file. Use mode w to replace old content or mode a to add content at the end.
+
+1. write()
+Definition: write() writes a string to a file and returns the number of characters written. It does not automatically add a
+new line.
+Syntax:
+file.write(string)
+Example:
+f = open("demo.txt", "w")
+f.write("Hello Python")
+f.close()
+Result: The file contains Hello Python. If it already contained other text, mode w replaces that content.
+
+2. writelines()
+Definition: writelines() writes a sequence of strings, such as a list or tuple of strings, to a file. It does not automatically
+insert newline characters.
+Syntax:
+file.writelines(sequence_of_strings)
+Example:
+f = open("demo.txt", "w")
+lines = ["First line\\n", "Second line\\n", "Third line"]
+f.writelines(lines)
+f.close()
+Result: The file contains three separate lines because the strings include \\n.
+
+Important: Without \\n, strings are written one after another on the same line.
+
+Difference between write() and writelines()
+
+write() writelines()
+Writes one string at a time. Writes a sequence of strings.
+Does not add a newline automatically. Does not add newlines automatically.
+Example: write("Hello") Example: writelines(['A\\n','B'])
+
+D. Manipulating the file pointer using seek()
+
+Meaning: When a file is opened, Python maintains a file pointer that represents the current position for reading or
+writing. After reading some data, the pointer moves forward.
+
+Definition: seek() is used to move the file pointer to a specified position in a file.
+
+Syntax:
+file.seek(offset, whence)
+
+• offset: The position or number of bytes to move, as allowed by the selected reference point.
+• whence = 0: Beginning of the file (default).
+• whence = 1: Current position.
+• whence = 2: End of the file. For text files, nonzero offsets with non-default whence are restricted; binary mode is
+
+generally used for these operations.
+
+Simple example: For ordinary ASCII text, seek(5) moves to byte position 5, which is the sixth character.
+f = open("demo.txt", "r")
+f.seek(5)
+print(f.read())
+f.close()
+
+If the file contains Hello Python, the remaining text read from position 5 is Python.
+tell() function
+tell() returns the current file pointer position. It is useful for checking where the next read or write will happen.
+f = open("demo.txt", "r")
+print(f.tell()) # 0
+f.seek(5)
+print(f.tell()) # 5
+f.close()
+
+E. Closing a file and using with
+close() closes an opened file and releases the resources associated with it.
+f = open("demo.txt", "r")
+print(f.read())
+f.close()
+
+A safer and recommended approach is the with statement. It closes the file automatically, even if an error occurs
+inside the block.
+with open("demo.txt", "r") as f:
+print(f.read())
+
+Exam point: Mention open(), mode, read/write operation and close() when explaining the steps of file handling.
