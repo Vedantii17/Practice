@@ -799,3 +799,167 @@ with open("demo.txt", "r") as f:
 print(f.read())
 
 Exam point: Mention open(), mode, read/write operation and close() when explaining the steps of file handling.
+
+
+Final Quick Revision
+Topic Key point to remember
+Python High-level, interpreted, general-purpose language.
+Data types int, float, complex, str, bool, list, tuple, dict, set.
+Operators Arithmetic, comparison, logical, assignment, membership, identity.
+String Immutable sequence of characters.
+List Ordered, mutable, allows duplicates.
+Dictionary Mutable key-value collection.
+Tuple Ordered, immutable, allows duplicates.
+List comprehension Short way to build a list using an expression and optional condition.
+Python block Group of statements identified by indentation.
+if / elif / else Decision-making statements.
+for loop Iterates over a sequence or iterable.
+while loop Repeats while condition is True.
+break Terminates the nearest loop.
+continue Skips the current iteration.
+pass Does nothing; placeholder statement.
+Loop else Runs if the loop ends normally, not through break.
+read() Reads all remaining content or specified characters.
+readline() Reads one line.
+readlines() Returns remaining lines as a list.
+write() Writes one string.
+writelines() Writes a sequence of strings; no automatic newlines.
+seek() Moves the file pointer.
+tell() Returns the current file pointer position.
+
+Object-Oriented Programming (OOP): A programming approach that organizes a program around
+real-world entities called objects, combining data (variables) and functions (methods) into a single
+unit.
+
+Class: A blueprint, template, or user-defined data type used to create objects. It defines what
+variables and methods its objects will have.
+
+Object (Instance): A real entity created from a class. Each object occupies memory and has its
+own copy of instance variables.
+
+Method: A function defined inside a class that describes the behavior of an object.
+self Keyword: Refers to the current calling object. It must be written as the first parameter of
+every instance method.
+
+B. Syntax
+
+class ClassName:
+class_var = value # Class variable
+def method_name(self, param): # Method definition
+self.instance_var = param # Instance variable
+obj = ClassName() # Object creation
+obj.method_name(argument) # Method call
+print(obj.instance_var) # Accessing member outside class
+
+C. Accessing Class Members Outside the Class
+
+Both data members (variables) and member functions (methods) can be accessed outside the
+class using the dot ( . ) operator.
+Class variables can be accessed using either ClassName.var or object_name.var .
+Instance variables and instance methods are accessed using object_name.var and
+object_name.method() .
+
+Example:
+
+class Student:
+college = "Modern College" # Class variable
+def set_data(self, name, roll): # Method
+self.name = name # Instance variable
+self.roll = roll
+s1 = Student() # Creating object s1
+s1.set_data("Asha", 101) # Method call
+print("College:", Student.college) # Accessing class variable
+print("Name:", s1.name) # Accessing instance variable outside class
+print("Roll No:", s1.roll)
+
+Output: College: Modern College , Name: Asha , Roll No: 101
+
+Explanation: s1 is an object of class Student . s1.set_data() assigns values to s1 , and the dot
+operator reads them outside the class.
+Exam Point: A class does not occupy memory for instance data until an object is created from it. Always
+pass self as the first argument in instance methods.
+
+2.2 Setter and Getter Methods
+
+A. Meaning / Definition
+Encapsulation: Wrapping data and methods together and restricting direct access to sensitive
+variables (written with a double underscore prefix, such as __balance ).
+
+Setter Method (Mutator): A method used to set or update the value of a private variable safely,
+often after checking validation conditions.
+Getter Method (Accessor): A method used to read and return the value of a private variable
+outside the class.
+
+B. Syntax
+
+class ClassName:
+def set_value(self, val): # Setter
+self.__var = val
+def get_value(self): # Getter
+return self.__var
+
+Example:
+
+class BankAccount:
+def __init__(self):
+self.__balance = 0 # Private variable
+def set_balance(self, amount): # Setter method
+if amount >= 0:
+self.__balance = amount
+else:
+print("Invalid amount")
+def get_balance(self): # Getter method
+return self.__balance
+acc = BankAccount()
+acc.set_balance(5000)
+print("Balance:", acc.get_balance())
+
+Output: Balance: 5000
+
+Explanation: Direct access like acc.__balance causes an error, so set_balance() updates it safely and
+get_balance() returns it.
+Setter Method (Mutator) Getter Method (Accessor)
+Modifies or assigns a value to a private variable. Reads and returns the value of a private variable.
+Usually takes a parameter and returns nothing. Takes no extra parameters and uses return .
+Allows validation before saving data. Provides read-only access to outside code.
+
+2.3 Constructors and Destructors
+
+A. Constructor ( __init__ )
+Definition: A constructor is a special method named __init__() that is automatically called when a
+new object is created. Its main purpose is to initialize instance variables.
+
+Default Constructor: Accepts only self and assigns fixed initial values.
+Parameterized Constructor: Accepts self along with extra parameters to initialize objects with
+custom values.
+
+B. Destructor ( __del__ )
+Definition: A destructor is a special method named __del__() that is automatically invoked just
+before an object is destroyed and removed from memory by Python's garbage collector.
+Triggered when the program ends or when the object reference is deleted using del obj .
+Used to release external resources such as open files or database connections.
+
+Example:
+class Book:
+def __init__(self, title): # Parameterized Constructor
+self.title = title
+print("Constructor: Book created -", self.title)
+def __del__(self): # Destructor
+print("Destructor: Book removed -", self.title)
+b1 = Book("Python Guide")
+del b1 # Explicitly deletes object
+
+Output: Constructor: Book created - Python Guide , then Destructor: Book removed -
+Python Guide
+
+Constructor ( __init__ ) Destructor ( __del__ )
+Called automatically when an object is created. Called automatically when an object is destroyed.
+Initializes variables and allocates resources. Performs cleanup and frees resources.
+Can accept user-defined arguments. Accepts only self as an argument.
+
+2.4 Inheritance, Super Class and Overloading Operators
+
+A. Inheritance & Super Class
+Definition: Inheritance is a mechanism where a new class (called child class or subclass) acquires
+the properties and methods of an existing class (called parent class or superclass).
+Advantage: Promotes code reusability and avoids writing duplicate code.
