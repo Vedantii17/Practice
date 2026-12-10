@@ -963,3 +963,72 @@ A. Inheritance & Super Class
 Definition: Inheritance is a mechanism where a new class (called child class or subclass) acquires
 the properties and methods of an existing class (called parent class or superclass).
 Advantage: Promotes code reusability and avoids writing duplicate code.
+
+Types of Inheritance in Python:
+1. Single Inheritance: One child class inherits from one parent class.
+2. Multilevel Inheritance: A child class inherits from a parent, which in turn inherits from a
+grandparent.
+3. Multiple Inheritance: One child class inherits from two or more parent classes.
+4. Hierarchical Inheritance: Multiple child classes inherit from a single parent class.
+super() Function: A built-in function used inside a child class to call the constructor
+( __init__ ) or methods of its super (parent) class.
+
+B. Operator Overloading
+Definition: Operator overloading allows standard Python operators (like + , - , * , == ) to work with
+user-defined class objects by defining special dunder (magic) methods.
++ is overloaded using __add__(self, other)
+- is overloaded using __sub__(self, other)
+* is overloaded using __mul__(self, other)
+== is overloaded using __eq__(self, other)
+
+Example (Inheritance, super() & Operator Overloading):
+class Person: # Super class
+def __init__(self, name):
+self.name = name
+class Employee(Person): # Sub class
+def __init__(self, name, salary):
+super().__init__(name) # Calls Person.__init__()
+self.salary = salary
+def __add__(self, other): # Overloads '+' operator
+return self.salary + other.salary
+e1 = Employee("Riya", 25000)
+e2 = Employee("Amit", 35000)
+print("Employee 1:", e1.name)
+print("Combined Salary:", e1 + e2)
+
+Output: Employee 1: Riya and Combined Salary: 60000
+
+Exam Point: When e1 + e2 is executed, Python internally calls e1.__add__(e2) .
+
+2.5 Static and Class Methods
+
+A. Definitions
+Class Method ( @classmethod ): A method bound to the class rather than an object. It receives
+cls (the class itself) as its first parameter and can read or modify class variables.
+Static Method ( @staticmethod ): A regular utility function placed inside a class for logical
+grouping. It takes neither self nor cls and cannot modify class or instance data.
+
+Example:
+
+class College:
+name = "ABC University" # Class variable
+@classmethod
+def change_name(cls, new_name): # Class method
+cls.name = new_name
+@staticmethod
+def is_pass(marks): # Static method
+return marks >= 40
+College.change_name("XYZ University")
+print("College:", College.name)
+print("Passed:", College.is_pass(65))
+
+Output: College: XYZ University and Passed: True
+
+Feature Class Method Static Method
+Decorator @classmethod @staticmethod
+First Parameter cls (refers to the class) No mandatory self or cls
+Variable Access Can access/modify class variables Cannot access class or instance
+variables
+Common Use Updating class-wide state / factory
+methods
+Independent helper/calculation tasks
