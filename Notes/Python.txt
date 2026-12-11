@@ -1032,3 +1032,93 @@ variables
 Common Use Updating class-wide state / factory
 methods
 Independent helper/calculation tasks
+
+2.6 Delegation and Container
+
+A. Definitions
+Container (Composition / "Has-A" Relationship): A design pattern where one class contains an
+object of another class as its attribute (e.g., a Car has an Engine ).
+
+Delegation: A technique where an outer container object hands over (delegates) a task to the
+inner contained object instead of doing the work itself.
+Why use it? It offers greater flexibility than inheritance ("Is-A" relationship) because components
+can be replaced easily.
+
+Example:
+class Engine:
+def start(self):
+print("Engine started!")
+class Car: # Container class
+def __init__(self):
+self.engine = Engine() # Contains Engine object
+def drive(self): # Delegates task to Engine
+self.engine.start()
+print("Car is moving")
+c = Car()
+c.drive()
+
+Output: Engine started! , then Car is moving
+
+Explanation: Car is the container holding self.engine , and c.drive() delegates the starting action to
+Engine.start() .
+
+3.1 Function Basics
+
+A. Function Definition & Built-in Functions
+Definition: A function is a named block of reusable code that performs a specific task when called.
+Defined using the def keyword.
+Built-in Functions: Pre-defined functions always available in Python without importing any
+module. Examples: print() , len() , type() , max() , min() , sum() , range() , input() .
+
+B. Variable Scope (LEGB Rule)
+Definition: Scope defines the region of a program where a variable can be accessed. Python
+searches variables in LEGB order:
+1. Local (L): Variables created inside the current function.
+2. Enclosing (E): Variables inside an outer function (when functions are nested).
+3. Global (G): Variables defined at the top level of a script/module.
+4. Built-in (B): Reserved names built into Python (e.g., len , int ).
+
+C. Nested Function & nonlocal Statement
+Nested Function: A function defined inside another outer function. It helps hide helper logic and
+can read variables of the outer function.
+nonlocal Statement: Used inside a nested (inner) function to modify a variable that belongs to
+the enclosing (outer) function. Without nonlocal , assigning creates a new local variable.
+Example (Nested Function & nonlocal):
+def outer():
+x = 10 # Enclosing variable
+def inner():
+nonlocal x # Refers to outer's x
+x = x + 5
+print("Inner x:", x)
+inner()
+print("Outer x:", x)
+outer()
+Output: Inner x: 15 , then Outer x: 15
+
+D. Arguments Passing in Python
+Argument Type Meaning Example
+Positional Values are matched to parameters by their
+exact position/order.
+add(10, 20)
+Keyword Values are passed with parameter names
+( key=value ); order does not matter.
+info(age=20,
+name="Riya")
+Default Parameter uses a default value if no
+argument is passed during call.
+def greet(msg="Hi"):
+Variable-length
+( *args )
+Collects any number of extra positional
+arguments into a tuple.
+def total(*nums):
+Keyword Var-length
+( **kwargs )
+Collects any number of extra keyword
+arguments into a dictionary.
+def show(**data):
+
+E. Anonymous Function: lambda
+Definition: A small, single-line function without a name created using the lambda keyword. It can
+take any number of arguments but can have only one expression.
+Syntax: lambda arguments : expression
