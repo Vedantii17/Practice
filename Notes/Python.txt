@@ -1122,3 +1122,39 @@ E. Anonymous Function: lambda
 Definition: A small, single-line function without a name created using the lambda keyword. It can
 take any number of arguments but can have only one expression.
 Syntax: lambda arguments : expression
+
+Example:
+add = lambda a, b: a + b
+print("Sum:", add(4, 6))
+Output: Sum: 10
+Exam Point: A lambda function automatically returns the result of its expression without using the
+return keyword.
+
+3.2 Decorators and Generators
+
+A. Decorators
+Definition: A decorator is a function that takes another function as an argument, adds extra
+functionality to it without modifying its original source code, and returns a new wrapper function.
+Applied above a function definition using the @decorator_name symbol.
+Commonly used for logging, authentication checks, and measuring execution time.
+Example (Decorator):
+def my_decorator(func):
+def wrapper():
+print("Before function runs")
+func()
+print("After function runs")
+return wrapper
+@my_decorator
+def say_hello():
+print("Hello Python!")
+say_hello()
+Output: Before function runs → Hello Python! → After function runs
+
+B. Generators
+Definition: A generator is a special function that returns an iterator and produces a sequence of
+values one at a time using the yield keyword instead of return .
+How yield works: When yield is reached, the function pauses, sends a value back to the
+caller, and remembers its local state for the next call.
+Advantage: Saves memory because values are generated on demand (lazy evaluation) rather
+than storing the entire list in RAM.
+Example (Generator):
