@@ -1158,3 +1158,147 @@ caller, and remembers its local state for the next call.
 Advantage: Saves memory because values are generated on demand (lazy evaluation) rather
 than storing the entire list in RAM.
 Example (Generator):
+def count_numbers(n):
+for i in range(1, n + 1):
+yield i # Pauses and produces one value
+for num in count_numbers(3):
+print(num)
+Output: 1 , 2 , 3 (each on a new line)
+
+Normal Function ( return ) Generator Function ( yield )
+Uses return and terminates completely. Uses yield and pauses execution state.
+Returns all results at once (uses more memory). Produces one item at a time (memory-efficient).
+
+3.3 Modules, Namespaces, Reloading & Functional Tools
+
+A. Module Basic Usage, Namespaces & Reloading
+Module: A Python file (with .py extension) containing variables, functions, and classes that can
+be reused in other programs using import .
+Namespace: A container (mapping of names to objects) that keeps identifiers separate so
+functions with the same name in different modules do not clash (e.g., math.sqrt() vs custom
+sqrt() ).
+Reloading Modules: Python loads a module only once per session and caches it in
+sys.modules . If a module file is edited while running, importlib.reload(module_name) forces
+Python to re-import the updated code.
+
+B. Important Standard Library Modules
+Module Purpose Common Functions & Example
+math Provides mathematical constants and
+functions.
+math.sqrt(16) → 4.0
+math.factorial(5) → 120
+math.pi → 3.14159...
+random Generates pseudo-random numbers and
+choices.
+random.randint(1, 10)
+random.choice(['A', 'B'])
+datetime Works with dates, times, and timestamps. datetime.date.today()
+datetime.datetime.now()
+
+C. Functional Programming Functions: map() , filter() & reduce()
+map(function, iterable) : Applies a given function to every item in an iterable and returns a
+map iterator.
+filter(function, iterable) : Filters elements from an iterable and keeps only those for which
+the function returns True .
+reduce(function, iterable) : Imported from functools . Repeatedly applies a two-argument
+function cumulatively to reduce the iterable to a single final value.
+Example (Modules, Reloading, map, filter, reduce):
+import math, random, datetime, importlib
+from functools import reduce
+importlib.reload(math) # Reloads math module
+print("Sqrt:", math.sqrt(25), "| Today:", datetime.date.today())
+nums = [1, 2, 3, 4, 5]
+squares = list(map(lambda x: x * x, nums)) # Transform each item
+evens = list(filter(lambda x: x % 2 == 0, nums)) # Select matching items
+total = reduce(lambda a, b: a + b, nums) # Combine into single value
+print("Squares:", squares)
+print("Evens:", evens)
+print("Total:", total)
+Output: Squares: [1, 4, 9, 16, 25] , Evens: [2, 4] , Total: 15
+
+3.4 Packages, Asyncio & Introduction to FastAPI
+
+A. Packages & Import Basics
+Package: A directory (folder) containing multiple related Python modules and a special file named
+__init__.py , which tells Python to treat the directory as a package.
+Import Basics:
+import mypkg.mod1 → Imports module; accessed as mypkg.mod1.func() .
+from mypkg import mod1 → Imports module directly; accessed as mod1.func() .
+from mypkg.mod1 import func as f → Imports specific function with an alias f() .
+Namespace Packages (PEP 420): Packages created without an __init__.py file. They allow
+parts of a single logical package to be split across multiple directories.
+User-Defined Modules & Packages: Custom .py files and folders created by programmers to
+split large applications into clean, manageable components.
+
+B. asyncio (Asynchronous Programming)
+Definition: asyncio is Python's built-in library for writing concurrent code using async and await
+keywords. Instead of waiting idly during slow I/O tasks (network requests, file reads, database
+queries), Python switches to other tasks.
+Coroutine ( async def ): A special function whose execution can be paused and resumed.
+await Keyword: Pauses the coroutine until the awaited task completes without blocking the
+entire program.
+asyncio.run() : Starts the event loop and runs the top-level coroutine.
+Example (asyncio):
+import asyncio
+async def download_file():
+print("Downloading...")
+await asyncio.sleep(1) # Non-blocking 1-second pause
+print("Download complete!")
+asyncio.run(download_file())
+Output: Downloading... , (1 second pause), Download complete!
+
+C. Introduction to FastAPI
+Definition: FastAPI is a modern, fast (high-performance) Python web framework used for building
+REST APIs based on standard Python type hints.
+
+Key Features:
+1. Very High Speed: Comparable to NodeJS and Go (built on Starlette and Pydantic).
+
+2. Automatic Interactive Docs: Automatically generates Swagger UI ( /docs ) for testing APIs in
+the browser.
+
+3. Type Validation: Automatically validates incoming JSON data using Python type hints (e.g.,
+int , str ).
+
+4. Async Support: Supports both normal def and asynchronous async def endpoints.
+Example (Simple FastAPI App):
+from fastapi import FastAPI
+app = FastAPI() # Create FastAPI instance
+@app.get("/hello/{name}") # Define GET route
+async def greet_user(name: str):
+return {"message": f"Hello, {name}!"}
+Output (JSON response at /hello/Asha ): {"message": "Hello, Asha!"}
+
+Final Quick Revision
+Topic / Concept Key Point to Remember
+Class & Object Class is a blueprint; Object is a real instance created from the class.
+self Keyword First parameter in instance methods; refers to the current object.
+Setter & Getter Setter updates private variables safely; Getter returns their values.
+__init__ & __del__ __init__ is the constructor (object creation); __del__ is the destructor
+(object deletion).
+Inheritance & super() Child class reuses parent class members; super() calls parent
+methods/constructor.
+Operator Overloading Uses magic methods like __add__ so operators work on custom objects.
+@classmethod vs
+@staticmethod
+Class method takes cls and modifies class state; Static method takes
+neither self nor cls .
+Container & Delegation Container holds another object ("Has-A"); Delegation forwards work to that
+inner object.
+LEGB & nonlocal Scope order: Local → Enclosing → Global → Built-in. nonlocal modifies
+outer function variables.
+*args & **kwargs *args collects extra positional arguments as a tuple; **kwargs collects
+keyword arguments as a dict.
+lambda Function Single-expression anonymous function: lambda x: x * 2 .
+Decorator & Generator Decorator wraps a function ( @dec ); Generator yields values lazily using
+yield .
+Modules & reload() A .py file is a module; importlib.reload() re-imports a modified
+module.
+map , filter , reduce map transforms all items; filter selects matching items; reduce
+combines into one value.
+Packages & Namespace
+Pkg
+Standard package has __init__.py ; Namespace package (PEP 420)
+works without __init__.py .
+asyncio & FastAPI asyncio runs non-blocking coroutines ( async/await ); FastAPI builds
+fast Python REST APIs.
