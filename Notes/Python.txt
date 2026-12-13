@@ -1302,3 +1302,91 @@ Standard package has __init__.py ; Namespace package (PEP 420)
 works without __init__.py .
 asyncio & FastAPI asyncio runs non-blocking coroutines ( async/await ); FastAPI builds
 fast Python REST APIs.
+
+4.1 NumPy: Arrays, Scalars & Universal Array Functions
+
+A. Definition & Key Concepts
+
+NumPy (Numerical Python) is a foundational Python library used for fast numerical and scientific
+computing on multidimensional arrays.
+NumPy Array ( ndarray ): A fixed-type, homogeneous grid of elements indexed by non-negative
+integers. Unlike Python lists, NumPy arrays store items in contiguous memory, making math
+operations up to 50× faster.
+Scalars: Single numerical values (e.g., 5 , 2.5 ). When a scalar operates on an array, NumPy
+automatically applies the operation element-by-element (called Broadcasting).
+Universal Array Functions ( ufunc ): Fast, vectorized functions that operate element-by-element
+across entire arrays without writing explicit for loops (e.g., np.sqrt() , np.add() , np.exp() ,
+np.sin() , np.maximum() ).
+
+Example:
+
+import numpy as np
+arr = np.array([4, 9, 16, 25]) # 1D NumPy array
+scaled = arr * 2 # Scalar multiplication (broadcasting)
+roots = np.sqrt(arr) # Universal function (ufunc)
+print("Array:", arr)
+print("Scaled (arr * 2):", scaled)
+print("Square roots:", roots)
+
+Output: Array: [ 4 9 16 25] , Scaled (arr * 2): [ 8 18 32 50] , Square roots: [2. 3.
+4. 5.] .
+
+4.2 Pandas: Series, DataFrames & Data Manipulation
+
+A. Core Data Structures
+Series: A 1-dimensional labeled array capable of holding any data type (similar to a single column
+in Excel with an index).
+DataFrame: A 2-dimensional labeled table with rows and columns (similar to a spreadsheet or
+SQL table).
+
+B. Essential DataFrame Operations
+
+1. Missing Data: Represented as NaN (Not a Number). Detected via df.isnull() , removed using
+df.dropna() , or filled with defaults using df.fillna(value) .
+2. Drop Entry: df.drop(label, axis=0) removes a row; df.drop(col, axis=1) removes a
+column.
+3. Selecting Entries: Use df['col'] for a column, df.loc[row_label] for label-based
+selection, and df.iloc[row_pos] for integer position selection.
+4. Data Alignment: When adding two Series or DataFrames, Pandas automatically aligns values by
+matching index labels; unmatched labels produce NaN .
+5. Rank and Sort:
+df.sort_values(by='col') sorts rows by column values; df.sort_index() sorts by
+index.
+df.rank() assigns numerical ranks (1, 2, 3...) to entries.
+
+Example:
+
+import pandas as pd
+import numpy as np
+s1 = pd.Series([10, 20], index=['a', 'b'])
+s2 = pd.Series([5, 15], index=['b', 'c'])
+print("Aligned Sum:\n", s1 + s2) # 'a' and 'c' become NaN
+df = pd.DataFrame({'Name': ['Asha', 'Riya', 'Amit'], 'Marks': [85, np.nan, 92]})
+df_clean = df.fillna(70) # Handle missing data
+df_sorted = df_clean.sort_values(by='Marks', ascending=False)
+df_sorted['Rank'] = df_sorted['Marks'].rank(ascending=False)
+print(df_sorted.loc[df_sorted['Marks'] > 75])
+Output: Aligned sum shows b: 25.0 with NaN for a and c ; filtered DataFrame displays Amit (92.0,
+Rank 1.0) and Asha (85.0, Rank 2.0).
+
+4.3 Matplotlib: Data Visualization Tools
+
+Definition: Matplotlib (specifically matplotlib.pyplot ) is Python’s standard 2D plotting library
+used to convert data into visual charts and graphs.
+Chart Type Matplotlib Function When to Use
+Line Plot plt.plot(x, y) Shows trends or changes over continuous
+time/intervals.
+Bar Chart plt.bar(categories,
+values)
+Compares quantities across discrete categories.
+Pie Chart plt.pie(sizes,
+labels=...)
+Shows percentage/proportional share of a whole.
+Scatter Plot plt.scatter(x, y) Displays correlation or relationship between two
+variables.
+Histogram plt.hist(data,
+bins=5)
+Shows frequency distribution of continuous
+numerical data.
+
+Example:
