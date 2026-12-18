@@ -1674,3 +1674,34 @@ Reduces high-dimensional features into fewer
 principal components while retaining
 variance.
 PCA(n_components=2)
+
+Example:
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.decomposition import PCA
+import numpy as np
+X = np.array([[20, 30000], [30, 60000], [40, 90000]])
+X_scaled = StandardScaler().fit_transform(X) # Mean=0, Std=1
+X_pca = PCA(n_components=1).fit_transform(X_scaled)
+print("Reduced 1D Features:\n", X_pca)
+Output: Standardized 2-column matrix compressed into a 1-column principal component array.
+
+8.2 Preprocessing Applications & Modern AI Libraries
+A. Key Applications
+Synthetic Data Generation: Creating realistic artificial tabular, text, or image records when real
+data is scarce or privacy-restricted.
+Text Augmentation: Expanding NLP datasets via synonym replacement, paraphrasing, or backtranslation.
+Image Enhancement & Augmentation: Improving resolution/denoising or generating varied
+training images (rotation, flipping, style transfer).
+Data Balancing for Imbalanced Datasets: Fixing skewed class distributions (e.g., 98% normal
+vs 2% fraud) using oversampling techniques like SMOTE or generating synthetic minority
+examples.
+B. How Python AI Libraries Enable These Tasks
+1. Hugging Face transformers : Provides pre-trained Large Language Models (BERT, GPT, T5)
+via simple pipeline() APIs for paraphrasing, text augmentation, synthetic text generation, and
+NLP feature extraction.
+2. Hugging Face diffusers : Provides pre-trained diffusion models (such as Stable Diffusion) for
+generating synthetic images, image-to-image enhancement, and inpainting.
+3. openai API: Connects Python applications to hosted foundation models (GPT models) to
+generate structured synthetic tabular/JSON records, augment minority-class text samples, and
+automate data labeling.
+Example (Transformers Pipeline for Text Augmentation):
