@@ -1633,3 +1633,31 @@ for doc in students.aggregate(pipeline):
 print("Department Average:", doc)
 Output: Displays inserted student document and aggregated result Department Average: {'_id':
 'CS', 'avg_marks': 92.0} .
+
+8.1 Data Preprocessing and Transformation Methods
+Definition: Data preprocessing cleans and converts raw, noisy data into a structured numerical
+format so machine learning and AI models can learn accurately.
+Method Purpose / How It Works Python / Scikit-Learn Tool
+Handling Missing
+Values
+Replaces empty/ NaN entries using
+mean, median, or most frequent
+value.
+SimpleImputer(strategy='mean')
+Normalization (MinMax)
+Rescales features into a fixed range
+[0, 1] : (x - min) / (max -
+min) .
+MinMaxScaler()
+Standardization (ZScore)
+Centers data to mean = 0 and
+standard deviation = 1: (x - μ) /
+σ .
+StandardScaler()
+Encoding Categorical
+Data
+Converts text categories into
+numbers (integer labels or binary 0/1
+columns).
+LabelEncoder() ,
+OneHotEncoder()
