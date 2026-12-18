@@ -1661,3 +1661,16 @@ numbers (integer labels or binary 0/1
 columns).
 LabelEncoder() ,
 OneHotEncoder()
+
+Method Purpose / How It Works Python / Scikit-Learn Tool
+Feature Scaling Ensures all numerical features contribute
+equally regardless of units (e.g., age vs
+salary).
+RobustScaler() ,
+StandardScaler()
+Dimensionality
+Reduction
+Reduces high-dimensional features into fewer
+principal components while retaining
+variance.
+PCA(n_components=2)
