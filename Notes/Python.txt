@@ -1613,3 +1613,23 @@ Delete: delete_one(filter) / delete_many(filter)
 Aggregation API ( aggregate(pipeline) ): Processes documents through multi-stage pipelines
 such as $match (filter), $group (group and compute $sum , $avg ), and $sort .
 Example (MongoDB CRUD & Aggregation with PyMongo):
+
+from pymongo import MongoClient
+client = MongoClient("mongodb://localhost:27017/")
+db = client["college_db"] # Select/create database
+students = db["students"] # Select/create collection
+# 1. Create & Read
+students.insert_one({"name": "Asha", "dept": "CS", "marks": 88})
+print("Found:", students.find_one({"name": "Asha"}))
+# 2. Update & Delete
+students.update_one({"name": "Asha"}, {"$set": {"marks": 92}})
+# students.delete_one({"name": "Asha"})
+# 3. Aggregation Pipeline (Average marks by department)
+pipeline = [
+{"$match": {"marks": {"$gte": 50}}},
+{"$group": {"_id": "$dept", "avg_marks": {"$avg": "$marks"}}}
+]
+for doc in students.aggregate(pipeline):
+print("Department Average:", doc)
+Output: Displays inserted student document and aggregated result Department Average: {'_id':
+'CS', 'avg_marks': 92.0} .
