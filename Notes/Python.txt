@@ -1710,3 +1710,24 @@ generator = pipeline("text-generation", model="gpt2")
 sample = generator("Customer feedback on delivery speed:", max_length=20)
 print(sample[0]["generated_text"])
 Output: Produces a newly generated synthetic text continuation to augment training data
+
+Final Quick Revision
+Topic Key Point to Remember
+NumPy & ufuncs Fast homogeneous ndarray ; scalars broadcast automatically; ufunc
+runs vectorized math.
+Pandas Series & DF 1D Series and 2D DataFrame; fillna() , drop() , loc / iloc , index
+alignment, rank() , sort_values() .
+Matplotlib Charts plot() (line), bar() (categories), pie() (shares), scatter()
+(correlation), hist() (frequency).
+Regex & Lookaround re module; (?=...) positive lookahead, (?<=...) positive lookbehind
+match without consuming text.
+Exceptions & Threads try-except-finally-raise handles errors; sleep() pauses thread,
+join() waits for thread completion.
+SQL vs NoSQL /
+MongoDB
+SQL uses tables; MongoDB uses collections & JSON documents; pymongo
+provides CRUD & aggregate() .
+AI Preprocessing Imputation, MinMax normalization, Z-score standardization, OneHot
+encoding, and PCA reduction.
+AI Libraries transformers (NLP/text), diffusers (synthetic images), and openai
+API (LLM synthetic data).
