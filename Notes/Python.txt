@@ -1469,3 +1469,51 @@ print("URLs:", urls, "| Dates:", dates)
 print("Cleaned:", cleaned, "| CSV:", csv_fields)
 Output: Email valid: True | Password valid: True , URLs: ['https://example.com'] |
 Dates: ['12-08-2026'] , Cleaned: Hello World | CSV: ['101', 'Asha', '89.5'] .
+
+
+5.1 Metacharacters and Their Usage
+Definition: A Regular Expression (Regex) is a sequence of characters that forms a search pattern
+for matching, validating, extracting, or replacing text. Supported in Python via the built-in re module.
+Symbol Meaning / Usage Example Pattern
+. Matches any single character except newline. a.c matches abc , a9c
+^ / $ ^ matches start of string; $ matches end of
+string.
+^Hi , end$
+* / + / ? * (0 or more), + (1 or more), ? (0 or 1 time). ab*c , \d+
+{m,n} Matches between m and n repetitions. \d{4} (exact 4 digits)
+[ ] Character class: matches any one character
+inside brackets.
+[a-z0-9]
+| / ( ) | acts as logical OR; ( ) groups subpatterns.
+(cat|dog)
+5.2 Common Patterns & Techniques
+Character Shorthands:
+\d : Any digit (0–9) | \D : Non-digit
+\w : Word character (letter, digit, underscore) | \W : Non-word character
+\s : Whitespace (space, tab, newline) | \S : Non-whitespace
+\b : Word boundary (start or end of a whole word)
+Raw Strings ( r"..." ): Always prefix regex patterns with r so Python does not treat
+backslashes as escape characters.
+Python Programming - Detailed Point-to-Point Notes (Units 4 to 8) Page 4 of 12
+Greedy vs Lazy Matching: Quantifiers like .* are greedy (match as much as possible). Adding
+? (e.g., .*? ) makes them lazy (match as little as possible).
+
+5.3 Lookahead and Lookbehind Techniques
+Definition: Lookaround assertions check whether a pattern is preceded or followed by another
+pattern without including that surrounding text in the final match (zero-width assertions).
+Positive Lookahead (?=...) : Matches only if followed by ... (e.g., \d+(?= USD) matches
+50 in 50 USD ).
+Negative Lookahead (?!...) : Matches only if NOT followed by ... (e.g., \d+(?! USD) ).
+Positive Lookbehind (?<=...) : Matches only if preceded by ... (e.g., (?<=\$)\d+ matches
+100 in $100 ).
+Negative Lookbehind (?<!...) : Matches only if NOT preceded by ... .
+5.4 & 5.5 Building Patterns, Searching & Practical Use Cases
+Core re Module Functions
+re.match(pattern, text) : Checks for a match only at the beginning of the string.
+re.search(pattern, text) : Scans the entire string and returns the first match object.
+re.findall(pattern, text) : Returns a list of all non-overlapping matches.
+re.sub(pattern, repl, text) : Replaces matched patterns with repl (used for text
+cleaning).
+re.split(pattern, text) : Splits text wherever the pattern matches (used for CSV/log
+parsing).
+Example (Validation, Extraction, Cleaning & CSV Parsing):
