@@ -1536,3 +1536,25 @@ print("URLs:", urls, "| Dates:", dates)
 print("Cleaned:", cleaned, "| CSV:", csv_fields)
 Output: Email valid: True | Password valid: True , URLs: ['https://example.com'] |
 Dates: ['12-08-2026'] , Cleaned: Hello World | CSV: ['101', 'Asha', '89.5'] .
+
+6.1 Exception Handling: try , except , finally , raise
+Definition: An exception is a runtime error (such as ZeroDivisionError , ValueError , or
+FileNotFoundError ) that disrupts normal program flow. Exception handling prevents sudden
+program crashes.
+try : Encloses risky code that might raise an exception.
+except : Catches and handles specific or general exceptions when an error occurs in try .
+finally : Always executes whether an exception occurred or not (used for cleanup like closing
+files).
+raise : Explicitly triggers an exception manually when a custom validation rule fails.
+Example:
+Python Programming - Detailed Point-to-Point Notes (Units 4 to 8) Page 6 of 12
+try:
+age = int(input("Enter age: ")) # Suppose user enters -5
+if age < 0:
+raise ValueError("Age cannot be negative")
+print("Valid age:", age)
+except ValueError as e:
+print("Error caught:", e)
+finally:
+print("Execution completed.")
+Output (for input -5): Error caught: Age cannot be negative , then Execution completed.
