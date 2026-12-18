@@ -1517,3 +1517,22 @@ cleaning).
 re.split(pattern, text) : Splits text wherever the pattern matches (used for CSV/log
 parsing).
 Example (Validation, Extraction, Cleaning & CSV Parsing):
+
+import re
+# 1. Validate Email
+email = "student99@college.edu"
+is_email = bool(re.match(r"^[\w.-]+@[\w.-]+\.\w{2,}$", email))
+# 2. Validate Strong Password (min 8 chars, 1 uppercase, 1 digit via lookahead)
+pwd_valid = bool(re.match(r"^(?=.*[A-Z])(?=.*\d).{8,}$", "Python123"))
+# 3. Extract URL & Dates
+text = "Visit https://example.com before 12-08-2026 at 10:30 AM!"
+urls = re.findall(r"https?://[^\s]+", text)
+dates = re.findall(r"\d{2}-\d{2}-\d{4}", text)
+# 4. Clean Special Characters & Parse CSV Line
+cleaned = re.sub(r"[^a-zA-Z0-9\s]", "", "Hello@# World!!")
+csv_fields = re.split(r"\s*,\s*", "101, Asha , 89.5")
+print("Email valid:", is_email, "| Password valid:", pwd_valid)
+print("URLs:", urls, "| Dates:", dates)
+print("Cleaned:", cleaned, "| CSV:", csv_fields)
+Output: Email valid: True | Password valid: True , URLs: ['https://example.com'] |
+Dates: ['12-08-2026'] , Cleaned: Hello World | CSV: ['101', 'Asha', '89.5'] .
