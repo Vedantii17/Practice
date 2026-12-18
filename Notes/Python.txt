@@ -1705,3 +1705,8 @@ generating synthetic images, image-to-image enhancement, and inpainting.
 generate structured synthetic tabular/JSON records, augment minority-class text samples, and
 automate data labeling.
 Example (Transformers Pipeline for Text Augmentation):
+from transformers import pipeline
+generator = pipeline("text-generation", model="gpt2")
+sample = generator("Customer feedback on delivery speed:", max_length=20)
+print(sample[0]["generated_text"])
+Output: Produces a newly generated synthetic text continuation to augment training data
