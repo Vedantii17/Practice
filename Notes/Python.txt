@@ -1558,3 +1558,29 @@ print("Error caught:", e)
 finally:
 print("Execution completed.")
 Output (for input -5): Error caught: Age cannot be negative , then Execution completed.
+
+6.2 Multithreading & Thread Synchronization
+Definition: A thread is the smallest lightweight unit of execution inside a process. Multithreading
+(via the threading module) runs multiple threads concurrently within the same program, sharing
+memory space.
+threading.Thread(target=func) : Creates a new thread object.
+start() : Begins thread execution concurrently.
+time.sleep(seconds) : Pauses the active thread for a specified duration, allowing other threads
+to run.
+thread.join() : Synchronizes threads by forcing the main thread to wait until the child thread
+finishes completely before proceeding.
+Example:
+import threading, time
+def task(name):
+for i in range(1, 3):
+print(name, "step", i)
+time.sleep(0.5) # Pauses thread for 0.5 seconds
+t1 = threading.Thread(target=task, args=("Thread-A",))
+t2 = threading.Thread(target=task, args=("Thread-B",))
+t1.start()
+t2.start()
+t1.join() # Main thread waits for t1
+t2.join() # Main thread waits for t2
+print("All threads finished!")
+Output: Thread-A step 1 , Thread-B step 1 , Thread-A step 2 , Thread-B step 2 , followed at
+the end by All threads finished! .
