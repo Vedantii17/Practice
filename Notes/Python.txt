@@ -1584,3 +1584,12 @@ t2.join() # Main thread waits for t2
 print("All threads finished!")
 Output: Thread-A step 1 , Thread-B step 1 , Thread-A step 2 , Thread-B step 2 , followed at
 the end by All threads finished! .
+
+7.1 Introduction to SQL and NoSQL Databases
+Feature SQL (Relational Database) NoSQL (Non-Relational Database)
+Data Storage Tables with fixed rows and columns. JSON-like documents, key-value, or
+graphs.
+Schema Rigid, predefined schema. Flexible, dynamic schema.
+Query Language Structured Query Language (SQL). Method/JSON-based APIs (e.g.,
+MongoDB MQL).
+Examples MySQL, PostgreSQL, SQLite. MongoDB, Redis, Cassandra.
