@@ -1593,3 +1593,23 @@ Schema Rigid, predefined schema. Flexible, dynamic schema.
 Query Language Structured Query Language (SQL). Method/JSON-based APIs (e.g.,
 MongoDB MQL).
 Examples MySQL, PostgreSQL, SQLite. MongoDB, Redis, Cassandra.
+
+7.2 Setting up MySQL and MongoDB with Python
+MySQL Setup: Install driver via pip install mysql-connector-python , then connect using
+mysql.connector.connect(host, user, password, database) and create a cursor() to
+execute SQL queries.
+MongoDB Setup: Install driver via pip install pymongo , then connect using
+pymongo.MongoClient("mongodb://localhost:27017/") .
+
+7.3, 7.4 & 7.5 Databases, Collections, CRUD & Aggregation API
+Database & Collection (MongoDB): A MongoDB server holds multiple databases; each
+database contains collections (equivalent to SQL tables); each collection stores BSON/JSON
+documents (equivalent to SQL rows).
+CRUD Operations:
+Create: insert_one(doc) / insert_many(list_of_docs)
+Read: find_one(query) / find(query)
+Update: update_one(filter, {"$set": new_vals})
+Delete: delete_one(filter) / delete_many(filter)
+Aggregation API ( aggregate(pipeline) ): Processes documents through multi-stage pipelines
+such as $match (filter), $group (group and compute $sum , $avg ), and $sort .
+Example (MongoDB CRUD & Aggregation with PyMongo):
