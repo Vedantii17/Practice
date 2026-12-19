@@ -192,3 +192,17 @@ After “Transfer Successful,” the
 updated balances remain even if
 the bank server restarts
 immediately.
+
+Final Quick Revision
+Topic Key Point to Remember
+RDBMS Stores data in tables (rows/tuples and columns/attributes) linked by PK and
+FK.
+Conceptual vs. Physical Conceptual = business-level entities/relations; Physical = DBMS-specific
+tables, types, indexes.
+ERD Symbols Rectangle (Entity), Oval (Attribute), Underlined Oval (PK), Diamond
+(Relationship).
+Cardinality 1:1, 1:N (FK on N side), and M:N (resolved with a junction table).
+1NF → 2NF → 3NF 1NF: atomic values; 2NF: no partial dependency; 3NF: no transitive
+dependency.
+ACID Properties Atomicity (all or nothing), Consistency (valid state), Isolation (independent),
+Durability (permanent).
