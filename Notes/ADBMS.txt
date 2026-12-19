@@ -56,3 +56,35 @@ Course )
 1.2 Entity-Relationship Modeling (ERDs)
 Definition: An Entity-Relationship Diagram (ERD) is a visual diagram that models the logical
 structure of a database by showing entities, their attributes, and the relationships between them.
+
+A. Standard ERD Symbols (Chen Notation)
+Component ERD Symbol Meaning / Example
+Strong Entity Rectangle Exists independently with its own Primary
+Key (e.g., Student ).
+Weak Entity Double Rectangle Depends on a strong entity for existence
+(e.g., Dependent ).
+Attribute Oval (Ellipse) Property of an entity (e.g., Name ).
+Key Attribute Underlined Oval Unique identifier / Primary Key (e.g.,
+Roll_No ).
+Multi-valued Attribute Double Oval Can hold multiple values (e.g.,
+Phone_No ).
+Derived Attribute Dashed Oval Calculated from other fields (e.g., Age
+from DOB ).
+Relationship Diamond Links two or more entities (e.g.,
+Enrolls_In ).
+
+
+B. Relationship Cardinality (Mapping Ratios)
+One-to-One (1:1): One record in Table A links to at most one record in Table B (e.g., Person —
+Passport ).
+One-to-Many (1:N): One record in Table A links to many records in Table B (e.g., Department —
+Employees ).
+Many-to-Many (M:N): Many records in Table A link to many records in Table B (e.g., Students
+— Courses ).
+C. Participation Constraints
+Total Participation (Mandatory): Every entity instance must participate in the relationship (drawn
+with a double line). E.g., every Order must belong to a Customer .
+Partial Participation (Optional): Some entity instances may not participate (drawn with a single
+line). E.g., a Customer may exist without placing an order yet.
+Exam point: In Crow’s Foot notation (used in modern tools), | means one, O means zero (optional),
+and a three-pronged crow’s foot < means many.
