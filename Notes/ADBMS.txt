@@ -139,4 +139,35 @@ D. Solved Case Study: College Course Enrollment
 Problem Statement: Convert the following unnormalized table into 1NF, 2NF, and 3NF.
 Unnormalized Table (UNF):
 Student_ID Student_Name Courses (Course_ID, Name) Dept_ID Dept_Name
-101 Asha C1 (DBMS), C2 (Python) D1 Computer Sci
+101 Asha C1 (DBMS), C2 (Python) D1 Computer science
+
+Step 1 — Convert to 1NF (Remove multi-valued cells): Split repeating courses into separate
+rows. Composite Primary Key is (Student_ID, Course_ID) .
+Enrollment_1NF(Student_ID, Course_ID, Student_Name, Course_Name, Dept_ID,
+Dept_Name)
+Step 2 — Convert to 2NF (Remove partial dependencies): Student_Name , Dept_ID , and
+Dept_Name depend only on Student_ID (part of the key). Course_Name depends only on
+Course_ID . Split into 3 tables:
+Student(Student_ID [PK], Student_Name, Dept_ID, Dept_Name)
+Course(Course_ID [PK], Course_Name)
+Enrollment(Student_ID [FK], Course_ID [FK]) -- Composite PK
+Step 3 — Convert to 3NF (Remove transitive dependency): In Student , Student_ID →
+Dept_ID → Dept_Name is a transitive dependency. Move department details to their own table:
+Department(Dept_ID [PK], Dept_Name)
+Student(Student_ID [PK], Student_Name, Dept_ID [FK])
+Course(Course_ID [PK], Course_Name)
+Enrollment(Student_ID [FK], Course_ID [FK]) -- Composite PK
+Exam point: Always write the exact rule for 1NF, 2NF, and 3NF before splitting the case-study table,
+and clearly underline or label every [PK] and [FK] .
+
+1.4 ACID Properties (Transactions)
+Definition: A transaction is a single logical unit of work containing one or more SQL operations
+(e.g., transferring money from Account A to Account B). To keep data reliable even during crashes or
+concurrent users, every RDBMS guarantees four ACID properties:
+Property Definition / Meaning Bank Transfer Example (₹500)
+A — Atomicity “All or Nothing.” Either every operation in a
+transaction succeeds completely, or all
+changes are rolled back (undone).
+If debiting A succeeds but crediting
+B fails, the debit on A is rolled back
+so no money disappears.
