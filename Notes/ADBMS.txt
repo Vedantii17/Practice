@@ -113,3 +113,24 @@ C. Normalization (Up to 3NF)
 Definition: Normalization is the step-by-step process of organizing tables and columns to reduce
 data redundancy and eliminate anomalies (Insert, Update, and Delete anomalies).
 
+Normal Form Rule / Condition Problem Eliminated
+1NF
+(First)
+All cell values must be atomic (indivisible).
+No repeating groups or multi-valued lists in a
+single cell.
+Multi-valued attributes & duplicate rows.
+2NF
+(Second)
+Must be in 1NF AND have no partial
+dependency (every non-key column must
+depend on the entire composite primary key,
+not just part of it).
+Partial functional dependencies.
+3NF
+(Third)
+Must be in 2NF AND have no transitive
+dependency (non-key columns must depend
+only on the Primary Key, not on another nonkey column).
+Transitive dependencies ( PK → A →
+B ).
