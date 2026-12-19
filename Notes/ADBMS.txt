@@ -104,3 +104,11 @@ Mapping Rules (ERD → Relational Tables):
 3. For an M:N relationship, create a new junction/associative table containing the PKs of both
 tables as a Composite PK (and Foreign Keys).
 4. For a 1:1 relationship, place the PK of one table as a unique FK in the other
+
+B. Business Rules
+Definition: Business rules are clear, brief statements that define organizational policies, constraints,
+and relationships that a database must enforce (e.g., “A student can enroll in at most 6 courses per
+semester,” or “Every employee must belong to exactly one department.”).
+C. Normalization (Up to 3NF)
+Definition: Normalization is the step-by-step process of organizing tables and columns to reduce
+data redundancy and eliminate anomalies (Insert, Update, and Delete anomalies).
