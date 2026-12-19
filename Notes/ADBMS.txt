@@ -171,3 +171,24 @@ changes are rolled back (undone).
 If debiting A succeeds but crediting
 B fails, the debit on A is rolled back
 so no money disappears.
+Property Definition / Meaning Bank Transfer Example (₹500)
+C — Consistency A transaction moves the database from one
+valid state to another, enforcing all rules,
+constraints, and keys.
+Total balance of A + B remains
+exactly the same before and after
+the ₹500 transfer.
+I — Isolation Concurrent transactions execute
+independently without interfering with each
+other’s intermediate states.
+If another user checks Account A
+mid-transfer, they see either the
+old balance or the final balance—
+never half-done data.
+D — Durability Once a transaction is committed, its changes
+are permanently saved to disk and survive
+power cuts or system crashes.
+After “Transfer Successful,” the
+updated balances remain even if
+the bank server restarts
+immediately.
