@@ -88,3 +88,19 @@ Partial Participation (Optional): Some entity instances may not participate (dra
 line). E.g., a Customer may exist without placing an order yet.
 Exam point: In Crow’s Foot notation (used in modern tools), | means one, O means zero (optional),
 and a three-pronged crow’s foot < means many.
+
+1.3 Data Model Design, Normalization & Case Study
+A. Data Modeling Terminology & Mapping
+Primary Key (PK): A column (or group of columns) that uniquely identifies each row in a table.
+Cannot be NULL or duplicate.
+Foreign Key (FK): A column in one table that references the Primary Key of another table to link
+them and enforce referential integrity.
+Composite Key: A Primary Key formed by combining two or more columns together (e.g.,
+(Student_ID, Course_ID) ).
+Candidate Key: All minimal column sets that could uniquely identify a row. One is chosen as PK.
+Mapping Rules (ERD → Relational Tables):
+1. Each strong entity becomes a table with its attributes as columns.
+2. For a 1:N relationship, place the PK of the “1” side as a Foreign Key in the “N” side table.
+3. For an M:N relationship, create a new junction/associative table containing the PKs of both
+tables as a Composite PK (and Foreign Keys).
+4. For a 1:1 relationship, place the PK of one table as a unique FK in the other
