@@ -51,3 +51,8 @@ Derived Attribute: Calculated from another attribute (e.g., Age calculated from 
 Key Attribute: Uniquely identifies each entity instance (e.g., Student_ID ).
 Relationship: A logical association between two or more entities (e.g., Student enrolls in
 Course )
+
+
+1.2 Entity-Relationship Modeling (ERDs)
+Definition: An Entity-Relationship Diagram (ERD) is a visual diagram that models the logical
+structure of a database by showing entities, their attributes, and the relationships between them.
