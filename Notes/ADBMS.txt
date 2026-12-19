@@ -134,3 +134,9 @@ dependency (non-key columns must depend
 only on the Primary Key, not on another nonkey column).
 Transitive dependencies ( PK → A →
 B ).
+
+D. Solved Case Study: College Course Enrollment
+Problem Statement: Convert the following unnormalized table into 1NF, 2NF, and 3NF.
+Unnormalized Table (UNF):
+Student_ID Student_Name Courses (Course_ID, Name) Dept_ID Dept_Name
+101 Asha C1 (DBMS), C2 (Python) D1 Computer Sci
