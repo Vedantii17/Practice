@@ -15,3 +15,39 @@ B. Relational Databases (RDBMS)
 Definition: A Relational Database organizes data into two-dimensional tables (relations) made up
 of rows (tuples/records) and columns (attributes/fields). Tables are connected to each other using
 common key columns (Primary Key and Foreign Key).
+Introduced by E. F. Codd (1970) based on the mathematical concept of relations.
+Uses SQL (Structured Query Language) to define, query, and manipulate data.
+Ensures high data integrity through constraints (Primary Key, Foreign Key, Unique, Not Null,
+Check).
+
+C. Conceptual vs. Logical vs. Physical Data Models
+Feature Conceptual Data Model Physical Data Model
+Purpose High-level business view showing
+major entities and relationships.
+Detailed technical blueprint showing
+exact storage inside a DBMS.
+Audience Business stakeholders, analysts, end
+users.
+Database administrators (DBAs),
+developers.
+Includes Entities, key relationships, and basic
+business rules.
+Table names, column data types
+( INT , VARCHAR ), PK/FK, indexes,
+constraints.
+DBMS Dependent? No (independent of any specific
+DBMS).
+Yes (specific to MySQL, Oracle,
+PostgreSQL, etc.).
+
+D. Entities, Attributes, and Relationships
+Entity: A real-world object, person, place, or concept about which data is stored (e.g., Student ,
+Course , Employee ). An Entity Set is the collection of all similar entities (becomes a table).
+Attribute: A property or characteristic that describes an entity (e.g., Roll_No , Name , Email ).
+Becomes a column in a table.
+Simple vs. Composite: Atomic ( Age ) vs. divisible into parts ( Full_Name → First, Last ).
+Single-valued vs. Multi-valued: One value ( DOB ) vs. multiple values ( Phone_Numbers ).
+Derived Attribute: Calculated from another attribute (e.g., Age calculated from DOB ).
+Key Attribute: Uniquely identifies each entity instance (e.g., Student_ID ).
+Relationship: A logical association between two or more entities (e.g., Student enrolls in
+Course )
