@@ -1,0 +1,17 @@
+1.1 Databases and Data Modelling
+A. Database Background
+Data: Raw, unprocessed facts and figures (e.g., 101 , "Asha" , 85 ).
+Information: Processed, meaningful data used for decision-making (e.g., "Asha scored 85
+marks" ).
+Database: An organized collection of related data stored electronically for easy access,
+management, and updating.
+DBMS (Database Management System): Software used to create, store, retrieve, update, and
+secure databases (e.g., MySQL, PostgreSQL, Oracle, SQL Server).
+Why Databases Replaced File Systems: Traditional file systems suffered from data redundancy
+(duplicate data), data inconsistency (conflicting copies), poor security, and difficulty sharing data
+among multiple users.
+
+B. Relational Databases (RDBMS)
+Definition: A Relational Database organizes data into two-dimensional tables (relations) made up
+of rows (tuples/records) and columns (attributes/fields). Tables are connected to each other using
+common key columns (Primary Key and Foreign Key).
