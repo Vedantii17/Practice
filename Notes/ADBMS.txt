@@ -293,3 +293,29 @@ WHEN MATCHED THEN
 UPDATE SET t.marks = s.marks
 WHEN NOT MATCHED THEN
 INSERT (student_id, name, marks) VALUES (s.student_id, s.name, s.marks);
+
+Difference between DELETE, TRUNCATE and DROP
+Feature DELETE (DML) TRUNCATE (DDL) DROP (DDL)
+Action Removes selected rows. Removes all rows at
+once.
+Removes rows + table
+structure.
+WHERE clause? Yes (optional). No. No.
+Can Rollback? Yes (before commit). No (auto-committed). No (auto-committed)
+
+2.3 Transaction Control Language (TCL)
+Definition: TCL commands manage transactions in a database by saving or undoing DML changes
+to ensure data consistency.
+COMMIT : Permanently saves all changes made during the current transaction.
+ROLLBACK : Undoes all uncommitted changes since the last COMMIT (or back to a named
+savepoint).
+SAVEPOINT : Sets a temporary marker inside a transaction so you can roll back only a part of the
+work instead of the entire transaction.
+Example:
+INSERT INTO Students VALUES (102, 'Riya', 78.0);
+SAVEPOINT sp1; -- Set bookmark
+UPDATE Students SET marks = 50.0 WHERE student_id = 102;
+ROLLBACK TO sp1; -- Undo only the UPDATE, keep INSERT
+COMMIT; -- Save Riya permanently
+Result: Riya is permanently saved with 78.0 marks.
+
