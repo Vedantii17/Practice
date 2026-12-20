@@ -345,3 +345,26 @@ marks.
 2.5 & 2.6 SQL Constraints
 Definition: Constraints are rules applied to table columns to enforce data integrity, accuracy, and
 reliability automatically.
+Constraint Rule / Purpose Example
+NOT NULL Ensures a column cannot store a NULL (empty)
+value.
+name VARCHAR(50) NOT
+NULL
+UNIQUE Ensures all values in a column are distinct (no
+duplicates). Allows NULL .
+email VARCHAR(80)
+UNIQUE
+PRIMARY KEY Uniquely identifies each row. Combines NOT
+NULL + UNIQUE . Only one per table.
+emp_id INT PRIMARY
+KEY
+FOREIGN KEY Links a column to the Primary Key of another
+table (enforces referential integrity).
+FOREIGN KEY
+(dept_id) REFERENCES
+Dept(dept_id)
+CHECK Validates that values inserted into a column meet
+a specific condition.
+CHECK (age >= 18)
+Exam point: A table can have only one PRIMARY KEY , but it can have multiple UNIQUE and
+FOREIGN KEY constraints.
