@@ -402,3 +402,11 @@ CAST()
 TO_CHAR(123, '999.00')
 NULL Functions NVL(a, b) / COALESCE(a, b) , NVL2() COALESCE(NULL, 0) → 0
 
+Example (CASE & NULL Function):
+SELECT name,
+COALESCE(marks, 0) AS safe_marks,
+CASE
+WHEN marks >= 40 THEN 'Pass'
+ELSE 'Fail'
+END AS result
+FROM Students;
