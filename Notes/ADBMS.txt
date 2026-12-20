@@ -231,3 +231,21 @@ ALTER : Modifies the structure of an existing table (add, modify, or drop column
 DROP : Deletes the entire table structure and its data permanently.
 TRUNCATE : Removes all rows from a table quickly while keeping the table structure intact.
 RENAME : Changes the name of an existing database object.
+
+B. Common SQL Datatypes
+Datatype Description Example
+INT / INTEGER Stores whole numbers without decimal points. 101 , -5 , 2026
+NUMBER(p,s) /
+DECIMAL
+Stores exact numeric values with precision p
+and scale s .
+99.50 , 50000.00
+CHAR(n) Fixed-length character string (pads extra
+spaces).
+'IN' , 'M '
+VARCHAR2(n) /
+VARCHAR
+Variable-length character string (saves
+memory).
+'Asha' , 'Pune'
+DATE Stores calendar date (and time in Oracle). '2026-12-18'
