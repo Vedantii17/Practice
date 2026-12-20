@@ -319,3 +319,29 @@ ROLLBACK TO sp1; -- Undo only the UPDATE, keep INSERT
 COMMIT; -- Save Riya permanently
 Result: Riya is permanently saved with 78.0 marks.
 
+2.4 Retrieving, Restricting, Sorting & Joining Data
+SELECT : Retrieves specified columns (or * for all columns) from a table.
+WHERE : Filters/restricts rows that satisfy a given condition (uses = , > , < , AND , OR , BETWEEN ,
+IN , LIKE ).
+ORDER BY : Sorts the query result in ascending ( ASC , default) or descending ( DESC ) order.
+JOIN : Combines rows from two or more tables based on a related column (usually PK and FK).
+Types of SQL Joins
+Join Type What It Returns
+INNER JOIN Only rows that have matching values in both tables.
+LEFT (OUTER) JOIN All rows from the left table, plus matching rows from the right table ( NULL if
+no match).
+RIGHT (OUTER) JOIN All rows from the right table, plus matching rows from the left table ( NULL if
+no match).
+FULL (OUTER) JOIN All rows from both tables, filling NULL where no match exists.
+Example:
+SELECT s.name, d.dept_name, s.marks
+FROM Students s
+INNER JOIN Departments d ON s.dept_id = d.dept_id
+WHERE s.marks >= 75
+ORDER BY s.marks DESC;
+Result: Lists students scoring 75 or more along with their department name, sorted from highest to lowest
+marks.
+
+2.5 & 2.6 SQL Constraints
+Definition: Constraints are rules applied to table columns to enforce data integrity, accuracy, and
+reliability automatically.
