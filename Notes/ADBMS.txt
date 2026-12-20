@@ -249,3 +249,30 @@ Variable-length character string (saves
 memory).
 'Asha' , 'Pune'
 DATE Stores calendar date (and time in Oracle). '2026-12-18'
+
+C. Table, View, Sequence & Synonyms
+Table: The basic storage unit containing rows and columns.
+View: A virtual table based on the result of a SELECT query. It does not store data physically
+(simplifies complex queries and improves security).
+Sequence: A database object that generates a unique series of numeric values automatically
+(commonly used for primary key IDs).
+Synonym: An alternative name (alias) given to a table, view, or sequence to simplify long object
+names and hide schema owners.
+Syntax & Example:
+-- Create Table
+CREATE TABLE Students (
+student_id INT PRIMARY KEY,
+name VARCHAR(50),
+marks DECIMAL(5,2)
+);
+-- Create View
+CREATE VIEW Top_Students AS
+SELECT name, marks FROM Students WHERE marks >= 80;
+-- Create Sequence (Oracle/Standard SQL)
+CREATE SEQUENCE stu_seq START WITH 101 INCREMENT BY 1;
+-- Create Synonym
+CREATE SYNONYM stu_info FOR Students;
+
+2.2 Data Manipulation Language (DML)
+Definition: DML commands are used to add, modify, remove, and synchronize data inside existing
+database tables. DML changes can be saved ( COMMIT ) or undone ( ROLLBACK ).
