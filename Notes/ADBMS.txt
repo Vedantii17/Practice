@@ -368,3 +368,37 @@ a specific condition.
 CHECK (age >= 18)
 Exam point: A table can have only one PRIMARY KEY , but it can have multiple UNIQUE and
 FOREIGN KEY constraints.
+
+2.7 Indexes
+Definition: An Index is a special lookup structure (usually a B-Tree) created on one or more table
+columns to speed up data retrieval ( SELECT queries), similar to an index at the back of a textbook.
+Advantages: Dramatically speeds up WHERE , JOIN , and ORDER BY operations on large tables.
+Disadvantages: Uses extra disk space and slightly slows down INSERT , UPDATE , and DELETE
+operations because the index must also be updated.
+Note: Primary Key and Unique constraints automatically create an index.
+Syntax:
+CREATE INDEX idx_stu_name ON Students (name);
+DROP INDEX idx_stu_name
+
+2.8 Single-Row Functions
+Definition: Single-row functions operate on one row at a time and return one result per row.
+They can be used in SELECT , WHERE , and ORDER BY clauses.
+Category Common Functions Example & Output
+CASE (Conditional) CASE WHEN cond THEN res ELSE res
+END
+Grades marks as Pass/Fail.
+Number Functions ROUND(n,d) , TRUNC(n,d) , MOD(a,b) ,
+ABS(n)
+ROUND(45.678, 2) →
+45.68
+Category Common Functions Example & Output
+Date Functions SYSDATE / NOW() , MONTHS_BETWEEN() ,
+ADD_MONTHS()
+ADD_MONTHS(date, 3)
+Conversion
+Functions
+TO_CHAR() , TO_NUMBER() , TO_DATE() ,
+CAST()
+TO_CHAR(123, '999.00')
+NULL Functions NVL(a, b) / COALESCE(a, b) , NVL2() COALESCE(NULL, 0) → 0
+
