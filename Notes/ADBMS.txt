@@ -432,3 +432,19 @@ GROUP BY dept_id
 HAVING COUNT(*) > 5;
 Exam point: Use WHERE to filter individual rows before grouping, and HAVING to filter groups after
 GROUP BY .
+
+Important Exam Questions
+Explain DDL commands ( CREATE , ALTER , DROP , TRUNCATE ) and common SQL datatypes with
+examples.
+Write short notes on View, Sequence, and Synonym with syntax.
+Explain DML commands ( INSERT , UPDATE , DELETE , MERGE ) and differentiate between
+DELETE , TRUNCATE , and DROP .
+Explain TCL commands ( COMMIT , ROLLBACK , SAVEPOINT ) with an example transaction.
+Explain types of SQL Joins ( INNER , LEFT , RIGHT , FULL ) with examples.
+Explain SQL constraints: NOT NULL , UNIQUE , PRIMARY KEY , FOREIGN KEY , and CHECK .
+What is an Index in SQL? Explain its advantages, disadvantages, and syntax.
+Differentiate between Single-row functions and Group functions. Explain CASE , Number, Date,
+Conversion, and NULL functions.
+Explain COUNT , MIN , MAX , and SUM with GROUP BY and HAVING clauses.
+Study suggestion: For 5- or 10-mark SQL answers, always write the definition, syntax, a neat
+example query, and its expected output or result.
