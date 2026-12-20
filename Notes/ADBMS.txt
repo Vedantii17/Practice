@@ -276,3 +276,20 @@ CREATE SYNONYM stu_info FOR Students;
 2.2 Data Manipulation Language (DML)
 Definition: DML commands are used to add, modify, remove, and synchronize data inside existing
 database tables. DML changes can be saved ( COMMIT ) or undone ( ROLLBACK ).
+
+INSERT : Adds one or more new rows into a table.
+UPDATE : Modifies existing data in one or more rows (always use WHERE to avoid updating every
+row).
+DELETE : Removes specific rows from a table (keeps the table structure).
+MERGE : Combines INSERT , UPDATE , and DELETE in a single statement to synchronize a target
+table with a source table (“upsert”).
+Example:
+INSERT INTO Students (student_id, name, marks) VALUES (101, 'Asha', 85.0);
+UPDATE Students SET marks = 92.0 WHERE student_id = 101;
+DELETE FROM Students WHERE marks < 40;
+MERGE INTO Target_Stu t
+USING Source_Stu s ON (t.student_id = s.student_id)
+WHEN MATCHED THEN
+UPDATE SET t.marks = s.marks
+WHEN NOT MATCHED THEN
+INSERT (student_id, name, marks) VALUES (s.student_id, s.name, s.marks);
