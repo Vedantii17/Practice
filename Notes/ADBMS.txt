@@ -410,3 +410,25 @@ WHEN marks >= 40 THEN 'Pass'
 ELSE 'Fail'
 END AS result
 FROM Students;
+
+2.9 Group (Aggregate) Functions
+Definition: Group functions operate on a set of rows and return one summary result per group.
+Except for COUNT(*) , they ignore NULL values.
+Function Purpose Example
+COUNT() Returns total number of rows ( COUNT(*) ) or
+non-null values ( COUNT(col) ).
+COUNT(*) → 50
+MIN() Returns the smallest value in a column. MIN(marks) → 42
+MAX() Returns the largest value in a column. MAX(marks) → 98
+SUM() Returns the total sum of numeric values. SUM(salary) → 250000
+Example (Using GROUP BY & HAVING):
+SELECT dept_id,
+COUNT(*) AS total_students,
+MIN(marks) AS lowest,
+MAX(marks) AS highest,
+SUM(marks) AS total_marks
+FROM Students
+GROUP BY dept_id
+HAVING COUNT(*) > 5;
+Exam point: Use WHERE to filter individual rows before grouping, and HAVING to filter groups after
+GROUP BY .
