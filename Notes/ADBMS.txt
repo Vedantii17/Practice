@@ -206,3 +206,28 @@ Cardinality 1:1, 1:N (FK on N side), and M:N (resolved with a junction table).
 dependency.
 ACID Properties Atomicity (all or nothing), Consistency (valid state), Isolation (independent),
 Durability (permanent).
+
+Important Exam Questions
+Explain database background, RDBMS features, and advantages over traditional file systems.
+Differentiate between Conceptual Data Model and Physical Data Model with suitable examples.
+Define Entity, Attribute (with its types), and Relationship in DBMS.
+What is an ERD? Explain standard ERD symbols, cardinality (1:1, 1:N, M:N), and participation
+constraints.
+Explain Primary Key, Foreign Key, Candidate Key, and Composite Key. State the rules to map an
+ERD to tables.
+Define Normalization. Explain 1NF, 2NF, and 3NF with a complete solved case-study example.
+What are Business Rules in data modeling? Give three examples.
+Explain ACID properties in detail with a real-world bank transaction example.
+Study suggestion: For a 5- or 10-mark answer, always include the definition, bulleted key points, a
+neat table or ERD symbol list, and a short example.\
+
+2.1 Database Programming with SQL: DDL, Datatypes & Objects
+A. Data Definition Language (DDL)
+Definition: DDL commands define, modify, and remove the structure (schema) of database objects
+such as tables, views, sequences, and indexes. DDL commands are auto-committed (changes are
+saved permanently).
+CREATE : Creates a new database object (table, view, index, sequence).
+ALTER : Modifies the structure of an existing table (add, modify, or drop columns).
+DROP : Deletes the entire table structure and its data permanently.
+TRUNCATE : Removes all rows from a table quickly while keeping the table structure intact.
+RENAME : Changes the name of an existing database object.
