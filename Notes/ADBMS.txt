@@ -578,3 +578,51 @@ db.students.updateOne(
 db.students.deleteOne({ name: "Amit" })
 Result: Adds Asha, Riya, and Amit; reads Python students; updates Asha’s age to 21; and removes Amit
 from the students collection.
+
+B. Basic Data Types in MongoDB (BSON)
+Data Type Description Example
+String UTF-8 text values. "Asha"
+Integer / Double Whole numbers ( Int32 / Int64 ) and
+decimal numbers.
+20 , 85.5
+Boolean Logical true or false values. true , false
+Null Represents a missing or empty value. null
+Date Stores date and time (ISODate format). new Date("2026-12-
+18")
+ObjectId 12-byte unique identifier automatically created
+for _id .
+ObjectId("...")
+Array & Object Lists of values and nested (embedded)
+documents.
+["SQL", "NoSQL"] , {
+city: "Pune" }
+C. Arrays in MongoDB
+An array stores multiple values inside a single field using square brackets [ ] . MongoDB allows
+querying directly by array elements and updating arrays with operators like $push (add) and $pull
+(remove).
+db.students.insertOne({
+name: "Neha",
+skills: ["Python", "SQL", "MongoDB"]
+})
+// Query where array contains "SQL"
+db.students.find({ skills: "SQL" })
+// Add a new skill to the array
+db.students.updateOne({ name: "Neha" }, { $push: { skills: "FastAPI" } })
+D. Embedded Documents (Nested Documents)
+An embedded document is a complete JSON/BSON object stored inside another document’s field.
+It keeps related information together so data can be read in a single fast query without needing SQL
+joins. Fields inside embedded documents are accessed using dot notation inside quotes (e.g.,
+"address.city" ).
+Introduction to NoSQL Database - Detailed Point-to-Point Notes (Unit 3) Page 5 of 6
+db.students.insertOne({
+name: "Rohan",
+address: {
+city: "Pune",
+state: "Maharashtra",
+pin: 411001
+}
+})
+// Query embedded document using dot notation
+db.students.find({ "address.city": "Pune" })
+Exam point: Always put quotes around dot-notation field names like "address.city" when
+querying or updating embedded documents in MongoDB
