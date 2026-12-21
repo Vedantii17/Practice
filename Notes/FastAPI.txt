@@ -31,3 +31,20 @@
 #     )
 
 #     return connection
+
+# @app.get("/health")
+# def health_check():
+#     return {
+#         "status": "healthy",
+#         "message": "API is running successfully"
+#     }
+
+# def get_db_connection():
+#     connection = mysql.connector.connect(
+#         host="localhost",
+#         user="root",
+#         password="vedanti",
+#         database="student_db"
+#     )
+
+#     return connection
