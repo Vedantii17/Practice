@@ -516,3 +516,32 @@ Mainly horizontal (add more servers).
 Transactions Strongly follows ACID properties. Typically follows BASE (eventual
 consistency); modern DBs like
 MongoDB also support ACID.
+
+3.2 NoSQL using MongoDB
+MongoDB is the most popular open-source, document-oriented NoSQL database. It stores data in
+BSON (Binary JSON) format inside collections (equivalent to SQL tables) made up of documents
+(equivalent to SQL rows).
+A. Introduction to MongoDB Shell ( mongosh )
+The MongoDB Shell ( mongosh ) is an interactive command-line JavaScript interface used to
+connect to a MongoDB server, create databases, run CRUD queries, and perform administrative
+tasks.
+Commands inside the shell use JavaScript-style syntax (e.g., db.collection.find() ).
+B. Running the MongoDB Shell
+1. Make sure the MongoDB server daemon ( mongod ) is running in the background.
+2. Open your terminal or command prompt and type mongosh (connects by default to
+mongodb://localhost:27017 ).
+3. Use basic navigation commands inside the shell:
+show dbs // List all available databases
+use college_db // Switch to 'college_db' (creates it when data is
+inserted)
+show collections // List all collections in the current database
+exit // Exit the MongoDB shell
+C. MongoDB Client
+A MongoDB Client is any software, GUI tool, or programming driver that connects to the
+MongoDB server to send queries and receive data.
+Types of MongoDB Clients:
+1. CLI Client: mongosh (terminal interface).
+2. GUI Client: MongoDB Compass (visual tool to browse collections, run queries, and view
+schemas).
+3. Language Drivers: Official client libraries for applications, such as pymongo (Python),
+Node.js driver, and Java driver.
