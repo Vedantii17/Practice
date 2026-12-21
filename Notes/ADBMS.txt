@@ -459,3 +459,30 @@ without requiring fixed tables or rigid schemas.
 Unlike relational databases (RDBMS), NoSQL databases do not store data strictly in rows and
 columns.
 They are built to scale easily across multiple distributed servers (horizontal scaling).
+
+B. Types of NoSQL Databases
+Type How Data Is Stored Examples & Use Cases
+Key-Value Store Stores data as simple pairs of a unique key
+and its associated value (like a dictionary).
+Redis, DynamoDB
+Caching, user sessions,
+shopping carts.
+Document Database Stores data as flexible JSON / BSON-like
+documents grouped into collections.
+MongoDB, CouchDB
+Web apps, user profiles, product
+catalogs.
+Introduction to NoSQL Database - Detailed Point-to-Point Notes (Unit 3) Page 1 of 6
+Type How Data Is Stored Examples & Use Cases
+Column-Family Store Stores data in columns grouped into column
+families instead of rows for fast analytical
+reads.
+Apache Cassandra, HBase
+Big data analytics, IoT logs,
+time-series data.
+Graph Database Stores data as nodes (entities) and edges
+(relationships) between them.
+Neo4j, Amazon Neptune
+Social networks,
+recommendation engines, fraud
+detection.
