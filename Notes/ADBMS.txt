@@ -450,3 +450,12 @@ Conversion, and NULL functions.
 Explain COUNT , MIN , MAX , and SUM with GROUP BY and HAVING clauses.
 Study suggestion: For 5- or 10-mark SQL answers, always write the definition, syntax, a neat
 example query, and its expected output or result.
+
+3.1 NoSQL Database Concepts
+A. Meaning / Definition
+NoSQL stands for “Not Only SQL”. It refers to non-relational database systems designed to store,
+manage, and retrieve large volumes of unstructured, semi-structured, or rapidly changing data
+without requiring fixed tables or rigid schemas.
+Unlike relational databases (RDBMS), NoSQL databases do not store data strictly in rows and
+columns.
+They are built to scale easily across multiple distributed servers (horizontal scaling).
