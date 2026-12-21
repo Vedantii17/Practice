@@ -496,3 +496,11 @@ Embedding (Denormalization): Related data is stored together inside a single doc
 nested objects or arrays (fast single-query reads, avoids expensive joins).
 Referencing (Linking): Storing the _id of one document inside another document (useful for
 large or frequently changing related data).
+
+D. Benefits of NoSQL
+Flexible Schema: Easily adapts to changing data requirements without downtime or ALTER
+TABLE commands.
+Horizontal Scalability: Distributes data across many low-cost servers (sharding) to handle huge
+traffic.
+High Performance: Faster read/write speeds for unstructured data and single-document lookups.
+Handles Big Data: Built for large-scale modern applications (social media, streaming, ecommerce, IoT).
