@@ -626,3 +626,16 @@ pin: 411001
 db.students.find({ "address.city": "Pune" })
 Exam point: Always put quotes around dot-notation field names like "address.city" when
 querying or updating embedded documents in MongoDB
+
+Final Quick Revision
+Topic Key Point to Remember
+NoSQL Meaning “Not Only SQL” — non-relational, schema-flexible databases built for
+horizontal scaling.
+4 Types of NoSQL Key-Value (Redis), Document (MongoDB), Column-Family (Cassandra),
+Graph (Neo4j).
+MongoDB Terms Database → Collection (like Table) → Document (like Row, BSON format).
+MongoDB Shell & Client mongosh (CLI), MongoDB Compass (GUI), pymongo (Python driver).
+CRUD Methods insertOne/Many , find/findOne , updateOne/Many ,
+deleteOne/Many .
+Arrays & Embedded Docs Arrays use [] ( $push / $pull ); embedded docs use {} queried via dot
+notation.
