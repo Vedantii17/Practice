@@ -504,3 +504,15 @@ Horizontal Scalability: Distributes data across many low-cost servers (sharding)
 traffic.
 High Performance: Faster read/write speeds for unstructured data and single-document lookups.
 Handles Big Data: Built for large-scale modern applications (social media, streaming, ecommerce, IoT).
+
+E. Comparison between SQL and NoSQL Database Systems
+Feature SQL (Relational Database) NoSQL (Non-Relational Database)
+Data Model Tables with fixed rows and columns. Documents, key-value, column-family,
+or graph.
+Schema Fixed, predefined schema. Dynamic, flexible schema.
+Scalability Mainly vertical (upgrade one server’s
+CPU/RAM).
+Mainly horizontal (add more servers).
+Transactions Strongly follows ACID properties. Typically follows BASE (eventual
+consistency); modern DBs like
+MongoDB also support ACID.
