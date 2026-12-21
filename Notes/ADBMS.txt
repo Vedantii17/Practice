@@ -545,3 +545,36 @@ Types of MongoDB Clients:
 schemas).
 3. Language Drivers: Official client libraries for applications, such as pymongo (Python),
 Node.js driver, and Java driver.
+
+3.3 Querying with MongoDB
+A. Basic CRUD Operations with MongoDB Shell
+CRUD stands for Create, Read, Update, and Delete—the four basic operations performed on
+documents in a collection.
+Operation MongoDB Shell Method Description
+Create insertOne() , insertMany() Adds one or multiple new documents to a
+collection.
+Read find() , findOne() Retrieves all matching documents (or the first
+match).
+Update updateOne() , updateMany() Modifies existing documents using operators like
+$set .
+Delete deleteOne() , deleteMany() Removes one or all matching documents from a
+collection.
+Example (Complete CRUD in mongosh ):
+// 1. CREATE
+db.students.insertOne({ name: "Asha", age: 20, course: "Python" })
+db.students.insertMany([
+{ name: "Riya", age: 21, course: "DBMS" },
+{ name: "Amit", age: 20, course: "Python" }
+])
+// 2. READ
+db.students.find() // View all documents
+db.students.find({ course: "Python" }) // Filter documents
+// 3. UPDATE
+db.students.updateOne(
+{ name: "Asha" },
+{ $set: { age: 21 } }
+)
+// 4. DELETE
+db.students.deleteOne({ name: "Amit" })
+Result: Adds Asha, Riya, and Amit; reads Python students; updates Asha’s age to 21; and removes Amit
+from the students collection.
