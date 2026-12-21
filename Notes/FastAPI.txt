@@ -88,3 +88,34 @@ def check_database():
 
     except mysql.connector.Error as error:
         raise HTTPException(status_code=500, detail=str(error))
+
+# @app.post("/students", status_code=201)
+# def create_student(student: Student):
+
+#     connection = get_db_connection()
+#     cursor = connection.cursor()
+
+#     query = """
+#         INSERT INTO students (name, email, course)
+#         VALUES (%s, %s, %s)
+#     """
+
+#     values = (
+#         student.name,
+#         student.email,
+#         student.course
+#     )
+
+#     cursor.execute(query, values)
+
+#     connection.commit()
+
+#     student_id = cursor.lastrowid
+
+#     cursor.close()
+#     connection.close()
+
+#     return {
+#         "message": "Student created successfully",
+#         "student_id": student_id
+#     }
