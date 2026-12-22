@@ -754,3 +754,32 @@ MATCH path = shortestPath(
 RETURN path
 Output: Query 1 returns "Riya" ; Query 2 returns "Riya", 22 ; Queries 3 & 4 traverse multiple hops
 and compute the shortest connection path.
+
+4.6 Analyzing Graphs (Graph Analytics)
+Graph Analytics applies specialized mathematical algorithms to discover hidden patterns, important
+nodes, clusters, and optimal paths inside connected data.
+Algorithm Category What It Measures / Does Examples & Use Cases
+Pathfinding Finds the shortest, fastest, or lowest-cost
+route between two nodes.
+Dijkstra's Algorithm, BFS
+GPS navigation, network
+routing.
+Centrality Identifies the most important, influential, or
+well-connected nodes in a graph.
+PageRank, Degree,
+Betweenness
+Social influencers, web search
+ranking.
+Community Detection Groups densely connected nodes into
+clusters or communities.
+Louvain Method, Label
+Propagation
+Fraud rings, customer
+segmentation.
+Node Similarity Measures how alike two nodes are based on
+their shared neighbors.
+Jaccard Similarity, Cosine
+Product & friend
+recommendations.
+Exam point: Remember that PageRank is the famous centrality algorithm originally used by Google
+to rank web pages based on incoming links.
