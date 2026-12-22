@@ -274,4 +274,124 @@ def update_student(student_id: str, student: Student):
     return {
         "message": "Student details updated successfully"
     }
-    
+
+# 8. Update using patch method
+
+from fastapi import FastAPI
+from pymongo import MongoClient
+from pydantic import BaseModel
+from fastapi import HTTPException
+from bson import ObjectId
+
+class Student(BaseModel):
+    name: str
+    email: str
+    course: str
+
+class StudentUpdate(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    course: str | None = None
+
+app = FastAPI()
+
+# MongoDB Connection
+client = MongoClient("mongodb://localhost:27017/")
+
+# Select Database
+db = client["student_db"]
+
+# Select Collection
+students_collection = db["students"]
+
+def format_student(student):
+
+    return {
+        "id": str(student["_id"]),
+        "name": student["name"],
+        "email": student["email"],
+        "course": student["course"]
+    }
+
+
+@app.patch("/students/{student_id}")
+def patch_student(student_id: str, student: StudentUpdate):
+
+    if not ObjectId.is_valid(student_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid student ID"
+        )
+
+    # Check whether the student exists
+    existing_student = students_collection.find_one({
+        "_id": ObjectId(student_id)
+    })
+
+    if existing_student is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
+
+    # Update only the fields provided
+    if student.name is not None:
+        students_collection.update_one(
+            {"_id": ObjectId(student_id)},
+            {"$set": {"name": student.name}}
+        )
+
+    if student.email is not None:
+        students_collection.update_one(
+            {"_id": ObjectId(student_id)},
+            {"$set": {"email": student.email}}
+        )
+
+    if student.course is not None:
+        students_collection.update_one(
+            {"_id": ObjectId(student_id)},
+            {"$set": {"course": student.course}}
+        )
+
+    return {
+        "message": "Student details updated successfully"
+    }
+
+# 9. Delete the data in database
+
+
+from fastapi import FastAPI
+from pymongo import MongoClient
+from pydantic import BaseModel
+from fastapi import HTTPException
+from bson import ObjectId
+
+class Student(BaseModel):
+    name: str
+    email: str
+    course: str
+
+class StudentUpdate(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    course: str | None = None
+
+app = FastAPI()
+
+# MongoDB Connection
+client = MongoClient("mongodb://localhost:27017/")
+
+# Select Database
+db = client["student_db"]
+
+# Select Collection
+students_collection = db["students"]
+
+def format_student(student):
+
+    return {
+        "id": str(student["_id"]),
+        "name": student["name"],
+        "email": student["email"],
+        "course": student["course"]
+    }
