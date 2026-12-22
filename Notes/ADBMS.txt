@@ -717,3 +717,17 @@ Examples Neo4j, TigerGraph, Memgraph. Apache Jena, Stardog, GraphDB.
 4.4 Creating Graphs (Using Cypher)
 Cypher is Neo4j's declarative graph query language. It uses parentheses ( ) for nodes and
 square brackets with arrows -[ ]-> for relationships
+
+Example (Creating Nodes and a Relationship):
+// 1. Create two Person nodes with labels and properties
+CREATE (a:Person {name: "Asha", age: 21})
+CREATE (b:Person {name: "Riya", age: 22})
+// 2. Create a Course node
+CREATE (c:Course {title: "NoSQL"})
+// 3. Create relationships between existing nodes
+MATCH (a:Person {name: "Asha"}), (b:Person {name: "Riya"}), (c:Course {title:
+"NoSQL"})
+CREATE (a)-[:FRIENDS_WITH {since: 2023}]->(b)
+CREATE (a)-[:ENROLLED_IN]->(c)
+Result: Creates 3 nodes ( Asha , Riya , NoSQL ) and 2 directed relationships with a since property on
+FRIENDS_WITH .
