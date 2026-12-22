@@ -668,3 +668,9 @@ Label: A tag used to group nodes into categories (similar to a table name in SQL
 Graph Database and Analytics - Deta
 
 Popular Examples: Neo4j (most widely used), Amazon Neptune, ArangoDB, and TigerGraph.
+
+4.2 Why Graph Databases?
+Traditional relational databases use foreign keys and expensive JOIN operations to connect tables.
+As data becomes deeply connected, multi-table joins become slow and complex. Graph databases
+solve this through index-free adjacency—each node directly stores pointers to its connected
+neighbors.
