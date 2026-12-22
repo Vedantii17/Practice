@@ -115,3 +115,48 @@
 #         "message": "Student created successfully",
 #         "student_id": str(result.inserted_id)
 #     }
+
+
+# 5. See the data in database by using Get 
+
+# from fastapi import FastAPI
+# from pymongo import MongoClient
+# from pydantic import BaseModel
+
+
+# class Student(BaseModel):
+#     name: str
+#     email: str
+#     course: str
+
+# app = FastAPI()
+
+# # MongoDB Connection
+# client = MongoClient("mongodb://localhost:27017/")
+
+# # Select Database
+# db = client["student_db"]
+
+# # Select Collection
+# students_collection = db["students"]
+
+# def format_student(student):
+
+#     return {
+#         "id": str(student["_id"]),
+#         "name": student["name"],
+#         "email": student["email"],
+#         "course": student["course"]
+#     }
+
+# @app.get("/students")
+# def get_students():
+
+#     students = students_collection.find()
+
+#     result = []
+
+#     for student in students:
+#         result.append(format_student(student))
+
+#     return result
