@@ -639,3 +639,32 @@ CRUD Methods insertOne/Many , find/findOne , updateOne/Many ,
 deleteOne/Many .
 Arrays & Embedded Docs Arrays use [] ( $push / $pull ); embedded docs use {} queried via dot
 notation.
+
+Important Exam Questions
+What is NoSQL? Explain the four types of NoSQL databases with examples and use cases.
+Explain NoSQL data modeling (embedding vs referencing) and list the benefits of NoSQL.
+Differentiate between SQL and NoSQL database systems in a tabular format.
+Explain MongoDB, the MongoDB shell ( mongosh ), and MongoDB clients (Compass, drivers).
+Explain CRUD operations in MongoDB shell with syntax and suitable examples.
+Write short notes on MongoDB BSON data types, Arrays, and Embedded Documents with
+examples.
+Study suggestion: In a 5- or 10-mark MongoDB question, write a short document example using {
+... } , show the shell command, and clearly explain the result.
+
+4.1 What is a Graph Database?
+A. Definition
+A Graph Database is a type of NoSQL database that stores, manages, and queries data using
+graph structures—specifically nodes (entities) and edges/relationships (connections)—instead of
+tables or documents. In a graph database, relationships are stored directly as first-class citizens.
+B. Core Building Blocks
+Node (Vertex): Represents a real-world entity or object (similar to a row in SQL). Example:
+Person , Product , City .
+Relationship (Edge): Represents a directed, named connection between two nodes. Example:
+(:Person)-[:FRIENDS_WITH]->(:Person) or (:Customer)-[:BOUGHT]->(:Product) .
+Property: Key-value pairs stored on nodes or relationships to add descriptive attributes. Example:
+{ name: "Asha", age: 21 } or { since: 2023 } .
+Label: A tag used to group nodes into categories (similar to a table name in SQL). Example:
+:Student , :Course .
+Graph Database and Analytics - Deta
+
+Popular Examples: Neo4j (most widely used), Amazon Neptune, ArangoDB, and TigerGraph.
