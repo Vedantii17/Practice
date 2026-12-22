@@ -674,3 +674,42 @@ Traditional relational databases use foreign keys and expensive JOIN operations 
 As data becomes deeply connected, multi-table joins become slow and complex. Graph databases
 solve this through index-free adjacency—each node directly stores pointers to its connected
 neighbors.
+
+A. Key Advantages
+Fast Traversal of Deep Relationships: Querying "friends of friends" or 5-hop connections takes
+milliseconds regardless of total database size.
+Natural Data Modeling: Mirrors how humans draw real-world networks on a whiteboard.
+Flexible Schema: New node labels, relationship types, and properties can be added anytime
+without redesigning tables.
+Easy Querying: Declarative languages like Cypher visually express patterns directly in ASCII art.
+B. Real-World Use Cases
+Social Networks: Friend suggestions, follower graphs, mutual connections.
+Recommendation Engines: "Customers who bought this also bought..." (e-commerce,
+streaming).
+Fraud Detection: Finding circular money transfers or shared phone/IP rings in banking.
+Knowledge Graphs: Connecting facts and entities for search engines and AI/RAG systems.
+Network & Route Optimization: Shortest path in GPS maps, supply chains, and IT networks.
+
+4.3 Property Graphs and RDF Graphs
+The two primary data models used to represent graph databases are Labeled Property Graphs
+(LPG) and Resource Description Framework (RDF) Graphs.
+Property Graph (LPG): Nodes and relationships can each carry labels/types and internal keyvalue properties. Used mainly in Neo4j and operational enterprise apps.
+RDF Graph (Semantic Web): Stores data strictly as triples in the form (Subject, Predicate,
+Object) using globally unique URIs. Example: (Asha, studiesAt, PuneUniversity) .
+Queried using SPARQL.
+
+Comparison: Property Graph vs RDF Graph
+Feature Property Graph (LPG) RDF Graph
+Basic Unit Nodes + Relationships + Properties Triples: Subject – Predicate –
+Object
+Edge Properties Directly supported on relationships. Not directly supported (requires
+reification/RDF-star).
+Graph Database and Analytics - Detailed Point-to-Point Notes (Unit 4) Page 2 of 5
+Feature Property Graph (LPG) RDF Graph
+Identifiers Internal database IDs or custom keys. Globally unique URIs (Web standards).
+Query Language Cypher, Gremlin, GQL. SPARQL.
+Best For Fast traversals, analytics, fraud,
+recommendations.
+Data integration, ontologies, Semantic
+Web.
+Examples Neo4j, TigerGraph, Memgraph. Apache Jena, Stardog, GraphDB.
