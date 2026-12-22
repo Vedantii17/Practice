@@ -736,3 +736,21 @@ FRIENDS_WITH .
 Cypher queries follow a simple pattern-matching structure using MATCH , WHERE , and RETURN
 (similar to SQL's FROM , WHERE , and SELECT ).
 Example Queries:
+
+// 1. Find all friends of Asha
+MATCH (p:Person {name: "Asha"})-[:FRIENDS_WITH]->(f:Person)
+RETURN f.name
+// 2. Filter nodes using WHERE
+MATCH (p:Person)
+WHERE p.age > 21
+RETURN p.name, p.age
+// 3. Multi-hop traversal: Friends of friends (2 hops away)
+MATCH (p:Person {name: "Asha"})-[:FRIENDS_WITH*2]->(fof:Person)
+RETURN fof.name
+// 4. Shortest path between two nodes
+MATCH path = shortestPath(
+(a:Person {name: "Asha"})-[:FRIENDS_WITH*..5]-(b:Person {name: "Amit"})
+)
+RETURN path
+Output: Query 1 returns "Riya" ; Query 2 returns "Riya", 22 ; Queries 3 & 4 traverse multiple hops
+and compute the shortest connection path.
