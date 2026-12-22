@@ -783,3 +783,16 @@ Product & friend
 recommendations.
 Exam point: Remember that PageRank is the famous centrality algorithm originally used by Google
 to rank web pages based on incoming links.
+
+Final Quick Revision
+Topic Key Point to Remember
+Graph Database NoSQL database storing data as Nodes, Relationships (edges), Properties,
+and Labels (e.g., Neo4j).
+Index-Free Adjacency Nodes store direct pointers to neighbors, making multi-hop traversals much
+faster than SQL joins.
+Property vs RDF Graph Property Graph uses nodes/edges with properties (Cypher); RDF uses
+Subject–Predicate–Object triples (SPARQL).
+Cypher Syntax (node:Label {prop: val}) and -[:REL_TYPE]-> ; uses CREATE ,
+MATCH , WHERE , RETURN .
+Graph Analytics Pathfinding (Dijkstra), Centrality (PageRank/Degree), Community Detection
+(Louvain), Similarity (Jaccard).
