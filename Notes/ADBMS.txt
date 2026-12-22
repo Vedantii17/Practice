@@ -713,3 +713,7 @@ recommendations.
 Data integration, ontologies, Semantic
 Web.
 Examples Neo4j, TigerGraph, Memgraph. Apache Jena, Stardog, GraphDB.
+
+4.4 Creating Graphs (Using Cypher)
+Cypher is Neo4j's declarative graph query language. It uses parentheses ( ) for nodes and
+square brackets with arrows -[ ]-> for relationships
