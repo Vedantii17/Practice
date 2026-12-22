@@ -38,3 +38,80 @@
 #     return {
 #         "message": "FastAPI with MongoDB is running"
 #     }
+
+
+# 3. Checking whether api is connecting to mongodb with exxception handling
+
+# from fastapi import FastAPI
+# from pymongo import MongoClient
+
+# app = FastAPI()
+
+# # MongoDB Connection
+# client = MongoClient("mongodb://localhost:27017/")
+
+# # Select Database
+# db = client["student_db"]
+
+# # Select Collection
+# students_collection = db["students"]
+
+# @app.get("/db-check")
+# def database_check():
+
+#     try:
+#         client.admin.command("ping")
+
+#         return {
+#             "message": "MongoDB connected successfully..."
+#         }
+
+#     except Exception as e:
+#         return {
+#             "message": "MongoDB connection failed",
+#             "error": str(e)
+#         }
+
+# 4. Inserting data with help of Post Method 
+
+# from fastapi import FastAPI
+# from pymongo import MongoClient
+# from pydantic import BaseModel
+
+
+# class Student(BaseModel):
+#     name: str
+#     email: str
+#     course: str
+
+# app = FastAPI()
+
+# # MongoDB Connection
+# client = MongoClient("mongodb://localhost:27017/")
+
+# # Select Database
+# db = client["student_db"]
+
+# # Select Collection
+# students_collection = db["students"]
+
+# def format_student(student):
+
+#     return {
+#         "id": str(student["_id"]),
+#         "name": student["name"],
+#         "email": student["email"],
+#         "course": student["course"]
+#     }
+
+# @app.post("/students")
+# def create_student(student: Student):
+
+#     student_data = student.model_dump()
+
+#     result = students_collection.insert_one(student_data)
+
+#     return {
+#         "message": "Student created successfully",
+#         "student_id": str(result.inserted_id)
+#     }
