@@ -731,3 +731,8 @@ CREATE (a)-[:FRIENDS_WITH {since: 2023}]->(b)
 CREATE (a)-[:ENROLLED_IN]->(c)
 Result: Creates 3 nodes ( Asha , Riya , NoSQL ) and 2 directed relationships with a since property on
 FRIENDS_WITH .
+
+4.5 Querying Graphs (Using Cypher)
+Cypher queries follow a simple pattern-matching structure using MATCH , WHERE , and RETURN
+(similar to SQL's FROM , WHERE , and SELECT ).
+Example Queries:
