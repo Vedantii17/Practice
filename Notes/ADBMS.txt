@@ -829,3 +829,12 @@ directly. It manages connections and coordinates
 requests.
 AI Desktop App, IDE,
 Chatbot
+MCP Client A connector inside the host that maintains a 1-to-1
+connection with an MCP Server and exchanges
+messages.
+Built-in protocol client inside
+the host
+MCP Server A lightweight service that exposes specific data
+sources, tools, or database functions to the client.
+PostgreSQL MCP Server,
+GitHub Server
