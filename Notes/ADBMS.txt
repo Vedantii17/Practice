@@ -890,3 +890,9 @@ Dot Product: Measures both direction and magnitude alignment.
 Approximate Nearest Neighbor (ANN) Indexing: Algorithms like HNSW allow fast similarity
 search across millions of vectors.
 Examples: Pinecone, ChromaDB, Milvus, Weaviate, Qdrant, and PostgreSQL ( pgvector ).
+
+D. Semantic Search
+Definition: Semantic Search is a search technique that retrieves results based on the meaning and
+intent of a query rather than just matching exact words (keywords).
+Example: Searching for “how to fix slow database queries” can match a document titled “SQL
+Indexing and Performance Tuning” even though the exact words are different.
