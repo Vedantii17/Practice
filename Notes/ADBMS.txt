@@ -838,3 +838,11 @@ MCP Server A lightweight service that exposes specific data
 sources, tools, or database functions to the client.
 PostgreSQL MCP Server,
 GitHub Server
+
+C. Core Capabilities Exposed by an MCP Server
+1. Resources (Data): Read-only context data exposed to the AI (e.g., database schemas,
+documents, log files).
+2. Tools (Actions): Executable functions the AI can call to perform tasks (e.g., running a read-only
+SQL query, creating a ticket).
+3. Prompts (Templates): Reusable, pre-written prompt templates that guide the AI to complete
+common workflows consistently.
