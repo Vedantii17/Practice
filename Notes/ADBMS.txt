@@ -808,3 +808,24 @@ What is graph analytics? Explain Pathfinding, Centrality, Community Detection, a
 algorithms with examples.
 Study suggestion: In a 5- or 10-mark graph database question, draw a small circle-and-arrow
 diagram of 2–3 nodes with labels, write one short Cypher query, and explain the output.
+
+6. AI Search and Context in ADBMS
+6.1 Model Context Protocol (MCP)
+A. Definition
+The Model Context Protocol (MCP) is an open standard that defines how AI applications (such as
+Large Language Models / LLMs) securely connect to external data sources, databases, files, and
+tools using a single unified interface.
+Simple Analogy: Just like a USB-C port connects laptops to many devices using one standard
+cable, MCP connects AI models to databases (MySQL, MongoDB, Neo4j), APIs, and local files
+using one standard protocol.
+Problem It Solves: Without MCP, developers had to write separate custom integration code for
+every AI model and every database. MCP removes this fragmentation.
+
+
+B. MCP Architecture (3 Key Components)
+Component Role / Responsibility Example
+MCP Host The AI application that the user interacts with
+directly. It manages connections and coordinates
+requests.
+AI Desktop App, IDE,
+Chatbot
