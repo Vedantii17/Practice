@@ -846,3 +846,22 @@ documents, log files).
 SQL query, creating a ticket).
 3. Prompts (Templates): Reusable, pre-written prompt templates that guide the AI to complete
 common workflows consistently.
+
+D. Key Benefits of MCP in ADBMS
+Plug-and-Play Integration: Build one MCP server for a database and reuse it across multiple AI
+apps.
+Real-Time Context: Gives AI up-to-date access to live database records instead of stale training
+data.
+Security & Control: Database permissions and access rules stay safely inside the MCP server
+layer.
+
+6.2 Retrieval-Augmented Generation (RAG)
+A. Definition
+Retrieval-Augmented Generation (RAG) is an AI framework that improves the accuracy of Large
+Language Models (LLMs) by first retrieving relevant facts from an external database (usually a
+Vector Database) and then passing those facts as context to the LLM to generate a grounded,
+accurate answer.
+Simple Analogy: An open-book exam—instead of guessing from memory, the AI looks up the
+exact facts in your trusted database before writing the answer.
+Why RAG Is Needed: Reduces AI hallucinations (made-up facts), keeps answers up-to-date
+without expensive model retraining, and supports source citations.
