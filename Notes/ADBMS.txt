@@ -865,3 +865,15 @@ Simple Analogy: An open-book exam—instead of guessing from memory, the AI look
 exact facts in your trusted database before writing the answer.
 Why RAG Is Needed: Reduces AI hallucinations (made-up facts), keeps answers up-to-date
 without expensive model retraining, and supports source citations.
+
+B. Step-by-Step RAG Workflow
+1. Indexing (Offline Preparation):
+Split large documents/records into smaller chunks.
+Convert each chunk into numerical vectors called embeddings using an embedding model.
+Store the embeddings and original text inside a Vector Database.
+2. Retrieval (Query Time):
+Convert the user’s question into an embedding vector.
+Perform Semantic Search in the Vector Database to find the top-k most similar chunks.
+3. Augmentation & Generation:
+Combine the user’s question + retrieved chunks into a single prompt.
+Send the enriched prompt to the LLM to generate an accurate, context-aware answer.
