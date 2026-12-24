@@ -877,3 +877,16 @@ Perform Semantic Search in the Vector Database to find the top-k most similar ch
 3. Augmentation & Generation:
 Combine the user’s question + retrieved chunks into a single prompt.
 Send the enriched prompt to the LLM to generate an accurate, context-aware answer.
+
+C. Vector Databases
+Definition: A Vector Database is a specialized database designed to store, index, and query highdimensional numerical vectors (embeddings) representing text, images, audio, or other unstructured
+data.
+Embeddings: Lists of floating-point numbers (e.g., [0.12, -0.45, 0.88, ...] ) that capture
+the meaning of data. Similar meanings have vectors positioned close together.
+Similarity Metrics: Used to measure closeness between vectors:
+Cosine Similarity: Measures the angle between two vectors (most common for text).
+Euclidean Distance (L2): Measures straight-line distance between two points.
+Dot Product: Measures both direction and magnitude alignment.
+Approximate Nearest Neighbor (ANN) Indexing: Algorithms like HNSW allow fast similarity
+search across millions of vectors.
+Examples: Pinecone, ChromaDB, Milvus, Weaviate, Qdrant, and PostgreSQL ( pgvector ).
