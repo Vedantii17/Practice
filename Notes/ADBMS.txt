@@ -796,3 +796,15 @@ Cypher Syntax (node:Label {prop: val}) and -[:REL_TYPE]-> ; uses CREATE ,
 MATCH , WHERE , RETURN .
 Graph Analytics Pathfinding (Dijkstra), Centrality (PageRank/Degree), Community Detection
 (Louvain), Similarity (Jaccard).
+
+Important Exam Questions
+What is a graph database? Explain its core components (nodes, relationships, properties, labels)
+with an example.
+Why are graph databases preferred over relational databases for connected data? List five realworld use cases.
+Differentiate between Labeled Property Graphs (LPG) and RDF Graphs in a tabular format.
+Write Cypher queries to create nodes, create relationships, filter data with WHERE , and find
+friends of friends.
+What is graph analytics? Explain Pathfinding, Centrality, Community Detection, and Similarity
+algorithms with examples.
+Study suggestion: In a 5- or 10-mark graph database question, draw a small circle-and-arrow
+diagram of 2–3 nodes with labels, write one short Cypher query, and explain the output.
