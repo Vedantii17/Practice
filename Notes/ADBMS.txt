@@ -896,3 +896,16 @@ Definition: Semantic Search is a search technique that retrieves results based o
 intent of a query rather than just matching exact words (keywords).
 Example: Searching for “how to fix slow database queries” can match a document titled “SQL
 Indexing and Performance Tuning” even though the exact words are different.
+
+Comparison: Keyword Search vs. Semantic Search
+Feature Keyword Search (Lexical) Semantic Search (Vector)
+Matching Basis Exact word / string matching. Meaning, context, and user intent.
+Data Representation Inverted text index (words). Vector embeddings (numbers).
+Synonyms / Phrasing Misses synonyms unless manually
+added.
+Naturally understands synonyms and
+context.
+Typical Use Product codes, exact IDs, legal terms. RAG chatbots, Q&A, recommendation
+search.
+Exam point: In modern ADBMS systems, Hybrid Search combines Keyword Search (for exact
+IDs/terms) with Semantic Search (for meaning) to deliver the highest accuracy.
