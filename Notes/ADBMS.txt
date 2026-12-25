@@ -980,3 +980,13 @@ Cmd: use Company
 We are now in the Company database.
 Create Collection using mongosh
 
+CRUD Operations
+● createCollection(): used to create a collection (table)
+SQL:
+CREATE TABLE employee ( id int,
+name varchar(50), department varchar(50), salary float
+)
+MongoDB:
+Syntax: db.createCollection(‘<collection_name>’)
+For e.g. →db.createCollection(“employee”)
+→show collections
