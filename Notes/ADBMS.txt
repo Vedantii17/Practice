@@ -975,3 +975,7 @@ Table Collection
 Row Document
 Column Field
 
+Create a new database called "Company":
+Cmd: use Company
+We are now in the Company database.
+Create Collection using mongosh
