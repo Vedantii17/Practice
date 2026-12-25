@@ -990,3 +990,12 @@ MongoDB:
 Syntax: db.createCollection(‘<collection_name>’)
 For e.g. →db.createCollection(“employee”)
 →show collections
+
+ insertOne(): used to insert one document in a collection
+SQL:
+INSERT INTO employee (id, name, department, salary) VALUES (1, “Arav”, “IT”, 45000);
+ To insert a single document, use the insertOne() method.
+ This method inserts a single object into the database.
+Syntax: db.collectionname.insertOne({<json_object>})
+Example
+db.Employee.insertOne({ ID: 1, Name: "Arav", department: "IT", Salary: 25000,})
