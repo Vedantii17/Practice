@@ -909,3 +909,69 @@ Typical Use Product codes, exact IDs, legal terms. RAG chatbots, Q&A, recommenda
 search.
 Exam point: In modern ADBMS systems, Hybrid Search combines Keyword Search (for exact
 IDs/terms) with Semantic Search (for meaning) to deliver the highest accuracy.
+
+Final Quick Revision
+Topic Key Point to Remember
+MCP Open standard connecting AI apps to external data/tools; uses Host, Client,
+Server (Resources, Tools, Prompts).
+RAG Retrieves facts from an external DB before LLM generation to reduce
+hallucinations and keep answers current.
+Vector Database Stores embeddings and finds closest matches using Cosine Similarity /
+Euclidean Distance & HNSW indexing.
+Semantic Search Matches by meaning and intent using vector embeddings, unlike exact-word
+keyword search.
+Important Exam Questions
+What is the Model Context Protocol (MCP)? Explain its architecture (Host, Client, Server) and
+core capabilities.
+What is Retrieval-Augmented Generation (RAG)? Explain the step-by-step RAG workflow with a
+neat diagram/outline.
+Define Vector Databases and embeddings. Explain similarity metrics used in vector search with
+examples.
+Differentiate between Keyword Search and Semantic Search in tabular form.
+Study suggestion: For 5- or 10-mark answers, write the definition, simple analogy, bulleted
+components/steps, and a comparison table wherever applicable.
+
+What is MongoDB?
+● NoSQL Database
+● Document Based Database
+● Non-structured data
+● Stores data as Object
+
+MySQLvs MongoDB
+Feature MySQL MongoDB
+Data Structure It stores each individual record as a table
+cell with rows and columns
+For e.g. consider an employee table as
+below:
+It stores unrelated data in JSON like documents
+For e.g. consider an employee collection as
+below:
+{
+id: 1,
+name: “George”,
+department: “IT”,
+salary: 45000
+},
+{
+id: 2,
+name: “James”,
+department: “Finance”,
+salary: 50000
+}
+
+MySQLvs MongoDB
+…and many more.
+Feature MySQL MongoDB
+Schema MySQL requires a schema definition for the
+tables in the database
+MongoDB doesn’t require any prior schema
+Scalability MySQL databases can be scaled vertically. MongoDB can be scaled vertically as well as
+horizontally.
+Security Prone to SQL injection attack Since there’s no schema, lesser risks involved
+
+MySQLvs MongoDB - Key Concepts
+MySQL MongoDB
+Table Collection
+Row Document
+Column Field
+
