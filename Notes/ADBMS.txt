@@ -999,3 +999,17 @@ INSERT INTO employee (id, name, department, salary) VALUES (1, “Arav”, “IT
 Syntax: db.collectionname.insertOne({<json_object>})
 Example
 db.Employee.insertOne({ ID: 1, Name: "Arav", department: "IT", Salary: 25000,})
+
+insertMany():used to insert multiple documents in a collection
+SQL:
+INSERT INTO employee (id, name, department, salary) VALUES
+(1,“Ravi”, “IT”,45000),
+(2, “Riya”,“MCA”,55000);
+ MongoDB: To insert multiple documents at once, use the insertMany() method.
+ This method inserts an array of objects into the database.
+Syntax: db.Collectionname.insertMany([<json_object1>, <json_object2>, …. <json_objectN>])
+For e.g. db.Employee.insertMany([
+{ ID: 2, Name: "Riya", department: "MCA", Salary: 35000 },
+{ID: 3, Name: "Ravi", department: "IT", Salary: 30000 },
+{ID: 4, Name: Mangesh", department: "MBA", Salary: 25000}
+]);
