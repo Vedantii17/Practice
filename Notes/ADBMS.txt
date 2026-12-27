@@ -1028,3 +1028,5 @@ db.Collectionname.findOne(<condition>)
 For e.g. 
 db.Employee.find( {Age: 32} ) // get single document matching the condition.
 
+find(): used to fetch multiple documents of a collection SQL: SELECT*FROM employeeWHEREdepartment=“IT”; MongoDB: Syntax: db.Collectionname.find() For e.g. db.Employee.find()  or db.Employee.find({department: “IT”}); // get multiple documents matching the condition
+
