@@ -1040,3 +1040,5 @@ The updateMany() method will update all documents that match the provided query.
 
 CRUD Operations ● find()withcomparisonoperators SQL: SELECT*FROM employeeWHEREsalary>45000; MongoDB: db.Employee.find({salary: {$gt: 25000}}); // salary > 45000 db.Employee.find({salary: {$lt: 30000}}); // salary < 45000 db.Employee.find({salary:{$gte:45000}}); //salary >= 45000  db.Employee.find({salary: {$lte: 35000}}); // salary <= 45000 db.Employee.find({salary: {$ne:45000}}); //salary !=45000
 
+$inc (increment) operator: Update id on all documents by 1. For this we will use the $inc (increment) operator: >>db.Employee.updateMany({}, { $inc: { id: 1 } }) Now check the id in all of the documents and you will see that they have all been incremented by 1.
+
