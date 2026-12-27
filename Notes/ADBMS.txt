@@ -1035,3 +1035,5 @@ updateOne():usedtoupdateasingledocumentofacollection SQL: UPDATEemployeeSETDepar
 Nested Document db.Employee.updateOne( { name: "Mangesh" }, { $set: {idcards:{hasPanCard:true,hasAdharCard:true} } } ) db.Employee.findOne({name:”Mangesh”})
 
 updateMany():usedtoupdatemultipledocumentsofacollection SQL: UPDATEemployeeSETsalary=55000WHEREsalary=45000; MongoDB: Syntax: db.Collectionname.updateMany(<condition>,<updateparams>); Fore.g. Suppose I want to add hobbies of all the employees db.Employee.updateMany({},{$set:{Hobbies:[“Playing games”,”Singing”]}}) // updatesall documentsmatchingthecondition
+
+The updateMany() method will update all documents that match the provided query. Now I want search the data with “Hobbies:Singing” >>db.Employee.find({Hobbies:”Singing”}) // will get all data Now want to find count of “Hobbies:Singing” in Employee >>db.Employee.find({Hobbies:”Singing”}).count() Find out the Employees who are having Pancard >>db.Employee.find({‘idCards.hasPanCard’:true}) 
