@@ -1043,3 +1043,5 @@ CRUD Operations ● find()withcomparisonoperators SQL: SELECT*FROM employeeWHERE
 $inc (increment) operator: Update id on all documents by 1. For this we will use the $inc (increment) operator: >>db.Employee.updateMany({}, { $inc: { id: 1 } }) Now check the id in all of the documents and you will see that they have all been incremented by 1.
 
 $inand$nin:usedtocompareanarrayofvalues SQL: SELECT*FROM employeeWHEREnameIN(“Ravi”, “Anvi”); MongoDB: db.Employee.find({ name:{$in: [‘Ravi’, ‘Anvi] }}); // getall documentswhose name is either Ravi or Anvi db.Employee.find({ name: { $nin: [‘Ravi’, ‘Anvi] }}); name is neither Ravi nor Anvi
+
+count():usedtocountthenumberofdocumentsreturnedbyfind() SQL: SELECTCOUNT(*)FROM employee; MongoDB: db.Employee.find({}).count(); // returns count ofall thedocuments
