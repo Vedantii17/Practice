@@ -1014,6 +1014,17 @@ For e.g. db.Employee.insertMany([
 {ID: 4, Name: Mangesh", department: "MBA", Salary: 25000}
 ]);
 
-CRUD Operations ● findOne():usedtofetchasingledocumentofacollection SQL: SELECT*FROM employeeWHEREid=1; MongoDB: Syntax: db.Collectionname.findOne(<condition>) Fore.g. db.Employee.find( {Age: 32} ) // getsingledocument matchingthe condition.
+CRUD Operations  
 
+findOne():
+used to fetch a single document of a collection 
+SQL: 
+SELECT * FROM employee WHERE id=1;
+
+MongoDB:
+
+Syntax: 
+db.Collectionname.findOne(<condition>) 
+For e.g. 
+db.Employee.find( {Age: 32} ) // get single document matching the condition.
 
