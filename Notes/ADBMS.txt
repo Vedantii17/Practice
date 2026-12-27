@@ -1030,3 +1030,4 @@ db.Employee.find( {Age: 32} ) // get single document matching the condition.
 
 find(): used to fetch multiple documents of a collection SQL: SELECT*FROM employeeWHEREdepartment=“IT”; MongoDB: Syntax: db.Collectionname.find() For e.g. db.Employee.find()  or db.Employee.find({department: “IT”}); // get multiple documents matching the condition
 
+updateOne():usedtoupdateasingledocumentofacollection SQL: UPDATEemployeeSETDepartment=‘MCA’WHEREid=1; MongoDB: Syntax: db.Collectionname.updateOne(<condition>,<updateparams>); Fore.g. db.Employee.updateOne( { name: "Mangesh" }, { $set: { Department: “MCA” } } ) // updatesonedocumentmatchingthecondition db.Employee.find( { name: "Mangesh" } ) //check the "Department" has been updated.
