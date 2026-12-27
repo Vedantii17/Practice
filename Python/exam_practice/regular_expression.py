@@ -18,3 +18,12 @@ print(result2)
 print(result3)
 print(result4)
 print(result5)
+
+# College Roll Number: Starts with MCA, followed by exactly 3 digits (e.g., MCA209).
+
+# rollno=r"^MCA\d{3}$"
+
+# Date (DD-MM-YYYY): 2 digits, hyphen, 2 digits, hyphen, 4 digits (e.g., 28-12-2026)
+
+# date=r"^\d{2}-\d{2}$-\d{4}"
+
