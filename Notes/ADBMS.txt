@@ -1037,3 +1037,6 @@ Nested Document db.Employee.updateOne( { name: "Mangesh" }, { $set: {idcards:{ha
 updateMany():usedtoupdatemultipledocumentsofacollection SQL: UPDATEemployeeSETsalary=55000WHEREsalary=45000; MongoDB: Syntax: db.Collectionname.updateMany(<condition>,<updateparams>); Fore.g. Suppose I want to add hobbies of all the employees db.Employee.updateMany({},{$set:{Hobbies:[“Playing games”,”Singing”]}}) // updatesall documentsmatchingthecondition
 
 The updateMany() method will update all documents that match the provided query. Now I want search the data with “Hobbies:Singing” >>db.Employee.find({Hobbies:”Singing”}) // will get all data Now want to find count of “Hobbies:Singing” in Employee >>db.Employee.find({Hobbies:”Singing”}).count() Find out the Employees who are having Pancard >>db.Employee.find({‘idCards.hasPanCard’:true}) 
+
+CRUD Operations ● find()withcomparisonoperators SQL: SELECT*FROM employeeWHEREsalary>45000; MongoDB: db.Employee.find({salary: {$gt: 25000}}); // salary > 45000 db.Employee.find({salary: {$lt: 30000}}); // salary < 45000 db.Employee.find({salary:{$gte:45000}}); //salary >= 45000  db.Employee.find({salary: {$lte: 35000}}); // salary <= 45000 db.Employee.find({salary: {$ne:45000}}); //salary !=45000
+
