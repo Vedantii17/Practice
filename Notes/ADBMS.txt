@@ -1045,3 +1045,5 @@ $inc (increment) operator: Update id on all documents by 1. For this we will use
 $inand$nin:usedtocompareanarrayofvalues SQL: SELECT*FROM employeeWHEREnameIN(“Ravi”, “Anvi”); MongoDB: db.Employee.find({ name:{$in: [‘Ravi’, ‘Anvi] }}); // getall documentswhose name is either Ravi or Anvi db.Employee.find({ name: { $nin: [‘Ravi’, ‘Anvi] }}); name is neither Ravi nor Anvi
 
 count():usedtocountthenumberofdocumentsreturnedbyfind() SQL: SELECTCOUNT(*)FROM employee; MongoDB: db.Employee.find({}).count(); // returns count ofall thedocuments
+
+skip()andlimit():usedfor paginatingthequery SQL: SELECT*FROM employeeLIMIT2OFFSET5; MongoDB: db.Employee.find({}).skip(5).limit(2); sub-sequent2 documents
