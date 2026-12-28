@@ -26,25 +26,33 @@
 
 # print(f"Total time: {time.time() - start:.2f} seconds")
 
-import threading
-import time
+# import threading
+# import time
 
-def process_task(task_name):
-    print(f"Started: {task_name}")
-    time.sleep(2)   # Simulates waiting (e.g., payment/API/file)
-    print(f"Completed: {task_name}")
+# def process_task(task_name):
+#     print(f"Started: {task_name}")
+#     time.sleep(2)   # Simulates waiting (e.g., payment/API/file)
+#     print(f"Completed: {task_name}")
 
-n = int(input("How many tasks to process? "))
-threads = []
+# n = int(input("How many tasks to process? "))
+# threads = []
 
-for i in range(n):
-    name = input(f"Enter task {i + 1} name: ")
-    t = threading.Thread(target=process_task, args=(name,))
-    threads.append(t)
-    t.start()
+# for i in range(n):
+#     name = input(f"Enter task {i + 1} name: ")
+#     t = threading.Thread(target=process_task, args=(name,))
+#     threads.append(t)
+#     t.start()
 
-# Wait for every thread to finish
-for t in threads:
-    t.join()
+# # Wait for every thread to finish
+# for t in threads:
+#     t.join()
 
-print("All tasks completed!")
+# print("All tasks completed!")
+
+# import threading
+# import time
+# class 
+# def Bank(self,balance):
+#     self.balance=0
+
+
