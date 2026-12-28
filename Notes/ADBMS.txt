@@ -1047,3 +1047,14 @@ $inand$nin:usedtocompareanarrayofvalues SQL: SELECT*FROM employeeWHEREnameIN(“
 count():usedtocountthenumberofdocumentsreturnedbyfind() SQL: SELECTCOUNT(*)FROM employee; MongoDB: db.Employee.find({}).count(); // returns count ofall thedocuments
 
 skip()andlimit():usedfor paginatingthequery SQL: SELECT*FROM employeeLIMIT2OFFSET5; MongoDB: db.Employee.find({}).skip(5).limit(2); sub-sequent2 documents
+
+6.1 Model Context Protocol (MCP)
+A. Definition
+The Model Context Protocol (MCP) is an open standard that defines how AI applications (such as
+Large Language Models / LLMs) securely connect to external data sources, databases, files, and
+tools using a single unified interface.
+Simple Analogy: Just like a USB-C port connects laptops to many devices using one standard
+cable, MCP connects AI models to databases (MySQL, MongoDB, Neo4j), APIs, and local files
+using one standard protocol.
+Problem It Solves: Without MCP, developers had to write separate custom integration code for
+every AI model and every database. MCP removes this fragmentation
