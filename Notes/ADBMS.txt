@@ -1147,3 +1147,14 @@ Typical Use Product codes, exact IDs, legal terms. RAG chatbots, Q&A, recommenda
 search.
 Exam point: In modern ADBMS systems, Hybrid Search combines Keyword Search (for exact
 IDs/terms) with Semantic Search (for meaning) to deliver the highest accuracy
+
+Final Quick Revision
+Topic Key Point to Remember
+MCP Open standard connecting AI apps to external data/tools; uses Host, Client,
+Server (Resources, Tools, Prompts).
+RAG Retrieves facts from an external DB before LLM generation to reduce
+hallucinations and keep answers current.
+Vector Database Stores embeddings and finds closest matches using Cosine Similarity /
+Euclidean Distance & HNSW indexing.
+Semantic Search Matches by meaning and intent using vector embeddings, unlike exact-word
+keyword search.
