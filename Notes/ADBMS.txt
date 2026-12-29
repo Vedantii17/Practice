@@ -1228,3 +1228,23 @@ Key Attribute: Uniquely identifies each entity instance (e.g., Student_ID ).
 Relationship: A logical association between two or more entities (e.g., Student enrolls in
 Course )
 
+1.2 Entity-Relationship Modeling (ERDs)
+Definition: An Entity-Relationship Diagram (ERD) is a visual diagram that models the logical
+structure of a database by showing entities, their attributes, and the relationships between them.
+
+A. Standard ERD Symbols (Chen Notation)
+Component ERD Symbol Meaning / Example
+Strong Entity Rectangle Exists independently with its own Primary
+Key (e.g., Student ).
+Weak Entity Double Rectangle Depends on a strong entity for existence
+(e.g., Dependent ).
+Attribute Oval (Ellipse) Property of an entity (e.g., Name ).
+Key Attribute Underlined Oval Unique identifier / Primary Key (e.g.,
+Roll_No ).
+Multi-valued Attribute Double Oval Can hold multiple values (e.g.,
+Phone_No ).
+Derived Attribute Dashed Oval Calculated from other fields (e.g., Age
+from DOB ).
+Relationship Diamond Links two or more entities (e.g.,
+Enrolls_In ).
+
