@@ -1158,3 +1158,59 @@ Vector Database Stores embeddings and finds closest matches using Cosine Similar
 Euclidean Distance & HNSW indexing.
 Semantic Search Matches by meaning and intent using vector embeddings, unlike exact-word
 keyword search.
+
+Important Exam Questions
+What is the Model Context Protocol (MCP)? Explain its architecture (Host, Client, Server) and
+core capabilities.
+What is Retrieval-Augmented Generation (RAG)? Explain the step-by-step RAG workflow with a
+neat diagram/outline.
+Define Vector Databases and embeddings. Explain similarity metrics used in vector search with
+examples.
+Differentiate between Keyword Search and Semantic Search in tabular form.
+Study suggestion: For 5- or 10-mark answers, write the definition, simple analogy, bulleted
+components/steps, and a comparison table wherever applicable.
+
+Notes Completed....
+
+
+1.1 Databases and Data Modelling
+A. Database Background
+Data: Raw, unprocessed facts and figures (e.g., 101 , "Asha" , 85 ).
+Information: Processed, meaningful data used for decision-making (e.g., "Asha scored 85
+marks" ).
+Database: An organized collection of related data stored electronically for easy access,
+management, and updating.
+DBMS (Database Management System): Software used to create, store, retrieve, update, and
+secure databases (e.g., MySQL, PostgreSQL, Oracle, SQL Server).
+Why Databases Replaced File Systems: Traditional file systems suffered from data redundancy
+(duplicate data), data inconsistency (conflicting copies), poor security, and difficulty sharing data
+among multiple users.
+
+B. Relational Databases (RDBMS)
+Definition: A Relational Database organizes data into two-dimensional tables (relations) made up
+of rows (tuples/records) and columns (attributes/fields). Tables are connected to each other using
+common key columns (Primary Key and Foreign Key).
+Introduced by E. F. Codd (1970) based on the mathematical concept of relations.
+Uses SQL (Structured Query Language) to define, query, and manipulate data.
+Ensures high data integrity through constraints (Primary Key, Foreign Key, Unique, Not Null,
+Check).
+
+C. Conceptual vs. Logical vs. Physical Data Models
+Feature Conceptual Data Model Physical Data Model
+Purpose High-level business view showing
+major entities and relationships.
+Detailed technical blueprint showing
+exact storage inside a DBMS.
+Audience Business stakeholders, analysts, end
+users.
+Database administrators (DBAs),
+developers.
+Includes Entities, key relationships, and basic
+business rules.
+Table names, column data types
+( INT , VARCHAR ), PK/FK, indexes,
+constraints.
+DBMS Dependent? No (independent of any specific
+DBMS).
+Yes (specific to MySQL, Oracle,
+PostgreSQL, etc.).
