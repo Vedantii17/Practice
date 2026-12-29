@@ -1248,3 +1248,17 @@ from DOB ).
 Relationship Diamond Links two or more entities (e.g.,
 Enrolls_In ).
 
+B. Relationship Cardinality (Mapping Ratios)
+One-to-One (1:1): One record in Table A links to at most one record in Table B (e.g., Person —
+Passport ).
+One-to-Many (1:N): One record in Table A links to many records in Table B (e.g., Department —
+Employees ).
+Many-to-Many (M:N): Many records in Table A link to many records in Table B (e.g., Students
+— Courses ).
+C. Participation Constraints
+Total Participation (Mandatory): Every entity instance must participate in the relationship (drawn
+with a double line). E.g., every Order must belong to a Customer .
+Partial Participation (Optional): Some entity instances may not participate (drawn with a single
+line). E.g., a Customer may exist without placing an order yet.
+Exam point: In Crow’s Foot notation (used in modern tools), | means one, O means zero (optional),
+and a three-pronged crow’s foot < means many.
