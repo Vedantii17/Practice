@@ -1214,3 +1214,17 @@ DBMS Dependent? No (independent of any specific
 DBMS).
 Yes (specific to MySQL, Oracle,
 PostgreSQL, etc.).
+
+
+D. Entities, Attributes, and Relationships
+Entity: A real-world object, person, place, or concept about which data is stored (e.g., Student ,
+Course , Employee ). An Entity Set is the collection of all similar entities (becomes a table).
+Attribute: A property or characteristic that describes an entity (e.g., Roll_No , Name , Email ).
+Becomes a column in a table.
+Simple vs. Composite: Atomic ( Age ) vs. divisible into parts ( Full_Name → First, Last ).
+Single-valued vs. Multi-valued: One value ( DOB ) vs. multiple values ( Phone_Numbers ).
+Derived Attribute: Calculated from another attribute (e.g., Age calculated from DOB ).
+Key Attribute: Uniquely identifies each entity instance (e.g., Student_ID ).
+Relationship: A logical association between two or more entities (e.g., Student enrolls in
+Course )
+
