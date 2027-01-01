@@ -29,7 +29,7 @@ print(df[df[column1].isnull()])
 
 # Fill all missing values in the bonus column using the median of bonus. Verify and 
 # print that bonus now has 0 missing values.
-bonus_miss=df
+bonus_miss=df["bonus"].median()
 
 # Filtering & Counting (3 M):
 
@@ -60,7 +60,8 @@ df["total_compensation"]=df["salary"]+df["bonus"]
 # Rank all employees by total_compensation (highest gets rank 1, no gaps for ties) and 
 # display the top 5 employees sorted by rank.
 df["rank"]=df["total_compensation"].rank(ascending=False,method="dense")
-
+top_5=df.sort_values(by="rank").head(5)
+print(df["emp_id", "name", "department", "experience_years", "salary", "bonus", "performance_score","total_compensation"])
 
 # Group the dataset by department, calculate the average total_compensation for each department, 
 # and print the name of the department with the highest average total_compensation.
