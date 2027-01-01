@@ -16,9 +16,14 @@ stats={
     "Std Dev":[np.std(col)for col in num_col]
 }
 stats_df=pd.DataFrame(stats,index=num_col)
+print(stats_df)
+
 # Create a new column total_amount = quantity * unit_price. Rank all orders by total_amount 
 # (highest order gets rank 1) and display the top 5 orders sorted by rank.
-
+df["total_amount"]=df["quantity"]*df["unit_price"]
+df["rank"]=df["total_amount"].rank(ascending=False,method="dense")
+top_5=df.sort_values(by="rank").head(5)
+print(top_5[["order_id"]])
 
 # Group the dataset by category, calculate the average total_amount for each category, and 
 # identify the category with the highest average total_amount.
