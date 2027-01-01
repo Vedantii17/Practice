@@ -22,13 +22,14 @@ print(arr.shape)
 miss=df[column1].isnull.sum()
 print("Count of missing values:",miss)
 print("Rows with missing value:")
-print(df[])
+print(df[df[column1].isnull()])
 
 
 # Fill Missing Values (3 M):
 
 # Fill all missing values in the bonus column using the median of bonus. Verify and 
 # print that bonus now has 0 missing values.
+bonus_miss=d
 
 # Filtering & Counting (3 M):
 
