@@ -23,10 +23,21 @@ print(stats_df)
 df["total_amount"]=df["quantity"]*df["unit_price"]
 df["rank"]=df["total_amount"].rank(ascending=False,method="dense")
 top_5=df.sort_values(by="rank").head(5)
-print(top_5[["order_id"]])
+print(top_5[["order_id", "category", "quantity", "unit_price", "total_amount", "rank"]])
 
 # Group the dataset by category, calculate the average total_amount for each category, and 
 # identify the category with the highest average total_amount.
+avg_cat=df.groupby("category")["total_amount"].mean()
+print("Total average by category:",avg_cat)
+top_cat=avg_cat.idxmax()
+top_val=avg_cat.values()
+print(top_cat,top_val)
 
 # Create a scatter plot comparing unit_price (X-axis) vs total_amount (Y-axis) 
 # with a grid, semi-transparent points (alpha), title, X-axis label, and Y-axis label.
+plt.scatter(df["unit_price"],df["total_amount"],colors=["red","blue"],alpha=0.6)
+plt.title("unit_price vs total_amount")
+plt.xlabel("unit_price")
+plt.ylabel("total_amount")
+plt.grid(True)
+plt.show()
